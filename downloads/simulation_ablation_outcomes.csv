@@ -1,0 +1,12 @@
+variant,reference,joint_term,cartesian_term,force_term,w10cm,w15cm,w20cm,w25cm,w30cm,cell_format
+V1,OpAC+,PD,pos+ori,PI,P 6.52,P 3.45,P 0.70,P 2.57,P 8.33,"outcome then transport force RMSE [N]; P pass, T tilt, M goal miss, D contact lost, NL not lifted"
+V2,OpAC+,PD,pos,PI,P 6.42,P 3.45,P 0.77,P 2.35,P 6.18,"outcome then transport force RMSE [N]; P pass, T tilt, M goal miss, D contact lost, NL not lifted"
+V3,OpAC+,full PD,none,PI,P 13.95,P 7.16,P 0.88,P 7.33,T 30.30,"outcome then transport force RMSE [N]; P pass, T tilt, M goal miss, D contact lost, NL not lifted"
+V4,OpAC+,PD,pos+ori,constant,T 54.75,P 28.92,P 4.26,P 19.34,P 41.41,"outcome then transport force RMSE [N]; P pass, T tilt, M goal miss, D contact lost, NL not lifted"
+V5,OpAC+,PD,pos+ori,none,NL,NL,NL,D,P† (drops later),"outcome then transport force RMSE [N]; P pass, T tilt, M goal miss, D contact lost, NL not lifted"
+V6,OpAC+,none,pos+ori,PI,P 3.10,P 1.68,P 0.58,P 1.78,P 3.31,"outcome then transport force RMSE [N]; P pass, T tilt, M goal miss, D contact lost, NL not lifted"
+V7m,analytic IK,PD,pos+ori,PI,P 2.51,P 1.53,P 1.06,P 1.75,P 2.53,"outcome then transport force RMSE [N]; P pass, T tilt, M goal miss, D contact lost, NL not lifted"
+V8m,analytic IK,none,pos+ori,PI,P 1.36,P 1.22,P 1.12,P 1.30,M 1.61,"outcome then transport force RMSE [N]; P pass, T tilt, M goal miss, D contact lost, NL not lifted"
+N1,goal point,none,yes,PI,M 24.42,M 29.93,M 50.58,M 46.36,M 39.20,"outcome then transport force RMSE [N]; P pass, T tilt, M goal miss, D contact lost, NL not lifted"
+N2,straight line,none,yes,PI,D 32.33,T 12.49,T 11.67,T 9.89,T 7.31,"outcome then transport force RMSE [N]; P pass, T tilt, M goal miss, D contact lost, NL not lifted"
+N3,line + posture,posture,yes,PI,NR,NR,T 11.74,NR,NR,NR = not reported in outcome grid; nominal T from 19.84 deg residual tilt in Table X

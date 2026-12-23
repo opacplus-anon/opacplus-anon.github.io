@@ -1,0 +1,24 @@
+/* v11: merge the clearest presentation ideas while retaining v7 scientific content and controls. */
+#overview .abstract-columns{columns:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:clamp(24px,4vw,48px)}
+#overview .abstract-columns p{max-width:none;margin:0}
+.framework-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,48px);align-items:start;margin:20px 0 0}
+.framework-columns p{max-width:none;margin-top:0}
+.framework-columns .flow{margin-bottom:0}
+nav.sec a[aria-current="location"]{color:var(--ink);background:color-mix(in oklab,var(--blue) 13%,var(--bg));box-shadow:inset 0 -3px 0 var(--blue);font-weight:700}
+nav.sec a:focus-visible,.architecture-tools button:focus-visible{outline:2px solid var(--orange);outline-offset:-2px}
+.architecture-image{position:relative;padding:0;overflow:hidden;aspect-ratio:2000/1174;background:white}
+.architecture-image img{display:block;width:100%;height:auto;margin:0}
+.arch-marks{position:absolute;inset:0;pointer-events:none}
+.arch-mark{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);border:2px dashed #c54b25;border-radius:4px;background:#ed85530d}
+.arch-mark b{position:absolute;left:-.55em;top:-.55em;border-radius:100%;background:#b34320;color:white;width:1.6em;height:1.6em;display:grid;place-items:center;font:700 clamp(9px,1.25vw,15px)/1 Inter,system-ui,sans-serif}
+.architecture-tools{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;margin-top:10px;font-size:14px}
+.architecture-tools button{font:600 13px Inter,system-ui,sans-serif;padding:9px 12px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink);cursor:pointer}
+.architecture-tools button[aria-pressed=true]{border-color:var(--blue);background:color-mix(in oklab,var(--blue) 12%,var(--bg))}
+.arch-legend{margin:12px 0 0;padding:0;display:flex;gap:8px 17px;flex-wrap:wrap;list-style:none;font-size:13px;color:var(--mute)}
+.arch-legend li b{color:#b34320;display:inline-block;padding-right:2px}
+.arch-legend[hidden],.arch-marks[hidden],#arch-toggle[hidden]{display:none!important}
+.planning-record-grid .record-media{background:#172028}
+.planning-record-grid .record-media .nominal-loop{object-fit:contain}
+.planning-record-grid .record-duration{z-index:1;pointer-events:none}
+@media(max-width:760px){#overview .abstract-columns,.framework-columns{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

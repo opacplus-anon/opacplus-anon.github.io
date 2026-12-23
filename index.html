@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpAC+ Project Page</title>
+<meta name="description" content="OpAC+: Structured Planning and Layered Adaptation for Geometry-Constrained Cooperative Bimanual Manipulation. Project page with video, extended results and analysis.">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/v2.css">
+<link rel="stylesheet" href="css/v3.css">
+<link rel="stylesheet" href="css/v4.css">
+<link rel="stylesheet" href="css/v5.css">
+<link rel="stylesheet" href="css/v6.css">
+<link rel="stylesheet" href="css/v7.css">
+<link rel="stylesheet" href="css/v11.css">
+<link rel="stylesheet" href="css/v12.css">
+</head>
+<body>
+
+
+<header class="band top" id="top">
+ <div class="wrap">
+  <div class="eyebrow hero-kicker">Research project · Cooperative robotics</div><h1><span class="brandword">OpAC+</span><span class="hero-title">Structured Planning and Layered Adaptation for Geometry-Constrained Cooperative Bimanual Manipulation</span></h1>
+  <p class="sub">Optimized bimanual trajectories, treated as reusable resources: planned from the task, executed under force regulation, reused when a compatible motion exists, and adapted when it no longer fits.</p>
+  <p class="who">Anonymous authors · IEEE Transactions on Robotics manuscript</p>
+  <div class="btns">
+   <a class="btn" href="#video">Video</a>
+   <a class="btn" href="#highlights">Highlights</a><a class="btn" href="#results">Results</a><a class="btn" href="#hardware">Hardware</a>
+   <a class="btn" href="#theory">Analysis</a><a class="btn" href="#data">Data</a>
+   <a class="btn" aria-disabled="true">Paper <span>after review</span></a>
+   <a class="btn" aria-disabled="true">Code <span>availability pending</span></a>
+  </div>
+  <div class="screen" id="video"><video id="mainv" controls preload="metadata" playsinline poster="media/opacplus_video.jpg"><source src="media/opacplus_video_voice.mp4" type="video/mp4"></video></div>
+  <div class="vbar">
+   <div class="seg" role="group" aria-label="Video version"><button type="button" id="vNar" aria-pressed="true">With narration</button><button type="button" id="vSil" aria-pressed="false">Without narration</button></div>
+   <span class="small">About 4 minutes · captions burned in · speed-up factors are shown on screen</span>
+  </div>
+ </div>
+</header>
+
+
+<nav class="sec" aria-label="Sections"><div class="nav-inner"><div class="mobile-jump"><label for="jump">Section</label><select id="jump" aria-label="Jump to section"></select></div><div class="scroll">
+ <a href="#highlights">Highlights</a><a href="#overview">Overview</a><a href="#hardware-preview">Hardware preview</a><a href="#framework">Framework</a><a href="#hierarchy">Constraint hierarchy</a><a href="#results">Planning</a><a href="#nominal-videos">T1–T4</a><a href="#regularization">Manipulability &amp; reserve</a><a href="#cohn">Analytic-IK comparison</a><a href="#adaptation">Adaptation</a><a href="#threebox">Three-box simulation</a><a href="#ablations">Ablations</a><a href="#ablation-videos">Video comparisons</a><a href="#hardware">Hardware</a><a href="#hardware-ablations">Hardware ablations</a><a href="#theory">Analysis</a><a href="#data">Data</a>
+</div><div class="nav-tools"><button id="motionToggle" type="button" aria-pressed="false" title="Pause or resume looping demonstrations">Pause loops</button><button id="themeToggle" type="button" title="Change color theme">Theme: Auto</button></div></div></nav>
+
+
+<section class="band" id="highlights"><div class="wrap"><div class="eyebrow">Research highlights</div><h2>From a task request to an adaptable motion</h2><p class="lead">Six capabilities connect automated planning with force-regulated execution. Explore each demonstration or jump directly to its results.</p><div class="feature-grid"><article class="feature"><div class="feature-media"><video data-auto loop muted playsinline preload="none" poster="media/anim_control.jpg" aria-label="anim control"><source src="media/anim_control.mp4" type="video/mp4"></video></div><div class="feature-body"><div class="eyebrow">01 / CAPABILITY</div><h3>Automated planning</h3><p>Generate verified cooperative motion from object-level requests.</p><a class="more" href="#results">Explore method <span aria-hidden="true">→</span></a></div></article><article class="feature"><div class="feature-media"><video data-auto loop muted playsinline preload="none" poster="media/anim_levels.jpg" aria-label="anim levels"><source src="media/anim_levels.mp4" type="video/mp4"></video></div><div class="feature-body"><div class="eyebrow">02 / CAPABILITY</div><h3>Constraint hierarchy</h3><p>Retain strong cooperative geometry when feasible; relax it when needed.</p><a class="more" href="#hierarchy">Explore method <span aria-hidden="true">→</span></a></div></article><article class="feature"><div class="feature-media"><video data-auto loop muted playsinline preload="none" poster="media/anim_reactive.jpg" aria-label="anim reactive"><source src="media/anim_reactive.mp4" type="video/mp4"></video></div><div class="feature-body"><div class="eyebrow">03 / CAPABILITY</div><h3>Reactive correction</h3><p>Apply local differential-IK corrections while regulating contact force.</p><a class="more" href="#reactive">Explore method <span aria-hidden="true">→</span></a></div></article><article class="feature"><div class="feature-media"><video data-auto loop muted playsinline preload="none" poster="media/anim_stitching.jpg" aria-label="anim stitching"><source src="media/anim_stitching.mp4" type="video/mp4"></video></div><div class="feature-body"><div class="eyebrow">04 / CAPABILITY</div><h3>Trajectory stitching</h3><p>Use compatible stored routes as structured optimization priors.</p><a class="more" href="#stitching">Explore method <span aria-hidden="true">→</span></a></div></article><article class="feature"><div class="feature-media"><video data-auto loop muted playsinline preload="none" poster="media/anim_goal_replan.jpg" aria-label="anim goal replan"><source src="media/anim_goal_replan.mp4" type="video/mp4"></video></div><div class="feature-body"><div class="eyebrow">05 / CAPABILITY</div><h3>Goal adaptation</h3><p>Replan from the current state when the object destination changes.</p><a class="more" href="#goal-replan">Explore method <span aria-hidden="true">→</span></a></div></article><article class="feature"><div class="feature-media"><video data-auto loop muted playsinline preload="none" poster="media/anim_width_replan.jpg" aria-label="anim width replan"><source src="media/anim_width_replan.mp4" type="video/mp4"></video></div><div class="feature-body"><div class="eyebrow">06 / CAPABILITY</div><h3>Width adaptation</h3><p>Rebuild cooperative constraints for changed object geometry.</p><a class="more" href="#width-replan">Explore method <span aria-hidden="true">→</span></a></div></article></div></div></section>
+<section class="band overview-v2" id="overview"><div class="wrap">
+ <h2>A trajectory is planned once and then kept useful</h2>
+ <div class="facts">
+  <div class="fact"><b>1772 / 1860</b><span>planning requests with a densely verified bimanual trajectory (1709 by the main search, 63 more by an expanded search)</span></div>
+  <div class="fact"><b>96 / 96</b><span>stitching cases verified with warm-started KTO, median 166 ms (cold KTO: 82 / 96, 520 ms)</span></div>
+  <div class="fact"><b>78 / 80</b><span>width changes verified by warm-started replanning (cold: 53 / 80)</span></div>
+  <div class="fact"><b>16 / 16</b><span>physical UR3e–UR5e runs completed, including the reactive 0.30 m descent</span></div>
+ </div>
+ <h3>Abstract</h3>
+ <div class="abs abstract-columns">
+  <p>Robotic manipulation benefits from combining long-horizon motion planning with responsive force regulation, but a precomputed trajectory may become inadequate when task geometry or execution conditions change. This paper presents OpAC+, an extension of the Optimization-Augmented Control (OpAC) framework, with particular emphasis on cooperative bimanual manipulation. OpAC+ introduces an automated planning method that searches progressively relaxed coordination constraints to find feasible bimanual trajectories while favoring robot configurations that retain the ability to make corrective motions.</p>
+  <p>During execution, previously planned trajectories can be reused when conditions change: local deviations are handled through reactive kinematic correction, compatible trajectories can be connected through trajectory stitching, and larger changes in the object goal or geometry are handled through optimization-based replanning. Force regulation remains active during motion execution to maintain the required physical interaction. The proposed planning, stitching, and replanning methods are evaluated systematically in simulation. Physical experiments evaluate force-regulated trajectory tracking in single-arm manipulation and reactive correction during cooperative bimanual transport. The results show that trajectory reuse and progressively broader adaptation can preserve coordinated motion while reducing the need to compute entirely new trajectories.</p>
+ </div>
+</div></section>
+
+
+<section class="band" id="hardware-preview"><div class="wrap"><div class="eyebrow">Physical validation</div><h2>See OpAC in action on real robots</h2><p class="lead">Single-arm experiments validate the hybrid execution foundation; the heterogeneous dual-arm experiment also demonstrates OpAC+ reactive correction.</p><div class="feature-grid hardware-grid"><article class="feature"><div class="feature-media"><video controls muted playsinline preload="none" poster="media/hw_box_rotation_x2.jpg" aria-label="hw box rotation x2"><source src="media/hw_box_rotation_x2.mp4" type="video/mp4"></video></div><div class="feature-body"><h3>Box rotation</h3><p>Franka Research 3 · 2× speed</p><a class="more" href="#single-arm">Experiment &amp; results →</a></div></article><article class="feature"><div class="feature-media"><video controls muted playsinline preload="none" poster="media/hw_cylinder_rolling_x2.jpg" aria-label="hw cylinder rolling x2"><source src="media/hw_cylinder_rolling_x2.mp4" type="video/mp4"></video></div><div class="feature-body"><h3>Cylinder rolling</h3><p>Franka Research 3 · 2× speed</p><a class="more" href="#single-arm">Experiment &amp; results →</a></div></article><article class="feature"><div class="feature-media"><video controls muted playsinline preload="none" poster="media/hw_bimanual.jpg" aria-label="hw bimanual"><source src="media/hw_bimanual.mp4" type="video/mp4"></video></div><div class="feature-body"><h3>Cooperative transport</h3><p>UR3e–UR5e · reactive descent at real-time speed</p><a class="more" href="#dual-arm">Experiment &amp; results →</a></div></article></div></div></section>
+<section class="band" id="framework"><div class="wrap">
+ <h2>How OpAC+ works</h2>
+ <div class="framework-columns">
+  <div>
+   <p>OpAC splits a task into subtasks run by optimization, by force control, or by both: an optimized joint trajectory supplies the long-horizon motion while contact forces are regulated separately by feedback. OpAC+ keeps that division and changes how the motion reference is obtained and maintained.</p>
+   <div class="flow" aria-label="Trajectory lifecycle"><span>Synthesize</span><i>→</i><span>Execute</span><i>→</i><span>Reuse</span><i>→</i><span>Adapt</span></div>
+  </div>
+  <div>
+   <p>The planning layer builds a coordinated bimanual trajectory from the object's start and goal poses, its size and the robot model, with no hand-specified grasp or joint-space route. The execution layer tracks whichever reference is active while a PI force loop holds the object. When the task changes, the smallest sufficient mechanism is chosen:</p>
+   <div class="flow" aria-label="Adaptation order"><span>Correct</span><i>→</i><span>Reuse</span><i>→</i><span>Replan</span></div>
+  </div>
+ </div>
+ <figure class="architecture" style="margin-top:30px" id="architecture">
+  <div class="figimg architecture-image"><img src="img/controlDiagram.jpg" width="2000" height="1174" alt="OpAC+ architecture block diagram: task decomposition, automated planning, trajectory library, stitching, replanning, reactive controller, execution manager, and the impedance, PI and PID controllers acting on the robot" loading="lazy"><div class="arch-marks" aria-hidden="true" hidden><span class="arch-mark" style="--x:20.4000%;--y:4.3441%;--w:13.5000%;--h:10.3918%"><b>1</b></span><span class="arch-mark" style="--x:52.8500%;--y:23.6797%;--w:14.6500%;--h:9.8807%"><b>2</b></span><span class="arch-mark" style="--x:53.6000%;--y:12.6917%;--w:13.4500%;--h:10.2215%"><b>3</b></span><span class="arch-mark" style="--x:71.1000%;--y:1.2777%;--w:13.4500%;--h:10.1363%"><b>4</b></span><span class="arch-mark" style="--x:65.6000%;--y:41.9932%;--w:13.5000%;--h:10.2215%"><b>5</b></span></div></div>
+  <figcaption class="cap">OpAC+ architecture: automated planning, reference management, reactive correction, and hybrid force–motion execution. The new components extend the original hybrid force–motion controller.</figcaption>
+  <div class="architecture-tools"><button type="button" id="arch-toggle" aria-pressed="false" aria-controls="arch-legend" hidden>Highlight OpAC+ additions</button><a href="img/controlDiagram.jpg" target="_blank" rel="noopener">Open full-size diagram ↗</a></div>
+  <ol class="arch-legend" id="arch-legend" hidden><li><b>1</b> Automated planning</li><li><b>2</b> Trajectory library</li><li><b>3</b> Trajectory stitching</li><li><b>4</b> Replanning</li><li><b>5</b> Reactive correction</li></ol>
+ </figure>
+
+ <h3>Four execution modes, one force loop</h3>
+ <p>A finite-state manager switches between four modes. Force regulation stays on in all of them; when STITCH or REPLAN is building a new reference, the arms hold their configuration under force control.</p>
+ <div class="split rev">
+  <figure><div class="clip"><video data-auto muted loop playsinline preload="none" poster="media/anim_pipeline.jpg"><source src="media/anim_pipeline.mp4" type="video/mp4"></video></div><figcaption class="cap">The execution manager deciding between tracking, reactive correction, stitching and replanning.</figcaption></figure>
+  <div class="modes" style="margin-top:0">
+   <div class="mode"><span class="chip c-track">TRACK</span><p>Follows the active B-spline (nominal, stitched or replanned) with joint tracking, Cartesian stabilization and PI force regulation.</p></div>
+   <div class="mode"><span class="chip c-react">REACTIVE</span><p>Suspends tracking for a short or urgent correction by bimanual damped-least-squares differential IK, then rejoins the reference.</p></div>
+   <div class="mode"><span class="chip c-stitch">STITCH</span><p>The goal changed and a stored trajectory reaches it: bridge to the stored route and reuse it, or use it to warm-start KTO.</p></div>
+   <div class="mode"><span class="chip c-replan">REPLAN</span><p>No compatible route, a width change or a large deviation: state-anchored KTO from the measured configuration.</p></div>
+  </div>
+ </div>
+</div></section>
+
+
+<section class="band alt" id="hierarchy"><div class="wrap">
+ <h2>Five nested levels of cooperative constraint</h2>
+ <div class="split">
+  <div>
+   <p>For every grasp mode and nearby task pose, the planner solves kinematic trajectory optimization (KTO) under a ladder of inter-arm constraints. Each level only removes a constraint or widens a tolerance, so the feasible sets are nested, <span>\(\mathcal F_1\subseteq\mathcal F_2\subseteq\dots\subseteq\mathcal F_5\)</span>, and the search keeps the strongest cooperative relation that still yields a verified trajectory.</p>
+   <p>Levels 1–2 are the preferred solutions and are returned immediately when verified; Levels 3–5 are kept as progressively weaker fallbacks, and among those the best one by a trajectory-quality criterion is returned.</p>
+  </div>
+  <figure><div class="clip"><video data-auto muted loop playsinline preload="none" poster="media/anim_levels.jpg"><source src="media/anim_levels.mp4" type="video/mp4"></video></div><figcaption class="cap">Levels L1 to L5 with two end effectors: what each level fixes and what it frees.</figcaption></figure>
+ </div>
+ <div class="scroll tbl"><table>
+  <thead><tr><th>Level</th><th>Cooperative path constraint</th><th>In words</th></tr></thead>
+  <tbody>
+   <tr><td class="lv">L1</td><td>\(r_{AF}=r^\star_{AF}\), \(R_{AF}=R^\star_{AF}\)</td><td>Constant relative transform; pointing and roll within \(\theta_{\text{tight}}\)</td></tr>
+   <tr><td class="lv">L2</td><td>\(r_{AF}=r^\star_{AF}\), \(\theta_{\text{look}}\le\theta_{\text{tight}}=2^\circ\)</td><td>Tight antipodal alignment, roll free</td></tr>
+   <tr><td class="lv">L3</td><td>\(r_{AF}=r^\star_{AF}\), \(\theta_{\text{look}}\le\theta_{\text{loose}}=45^\circ\)</td><td>Loose antipodal alignment</td></tr>
+   <tr><td class="lv">L4</td><td>\(r_{AF}=r^\star_{AF}\)</td><td>Relative position only</td></tr>
+   <tr><td class="lv">L5</td><td>\(\lVert p_F-p_A\rVert_2=d^\star\)</td><td>Constant scalar distance only</td></tr>
+  </tbody></table></div>
+ <p class="small mute">\(r_{AF}=R_A^\top(p_F-p_A)\) and \(R_{AF}=R_A^\top R_F\) for anchor A and follower F; \(\theta_{\text{look}}=\cos^{-1}(-\hat z_L^\top\hat z_R)\). Hierarchy constraints are imposed at path-constraint points. A separate dense trajectory check is required before acceptance; the optimization and verification tolerances are distinct.</p>
+</div></section>
+
+
+<section class="band" id="results"><div class="wrap">
+ <h2>Planning from the object request alone</h2>
+<p class="lead">Four nominal transport tasks on two KUKA iiwa14 arms 0.90 m apart, perturbed in 1,860 ways. The main search verified 1,554 of 1,696 mixed requests (91.6%) and 1,709 of 1,860 requests overall (91.9%). A return counts only after dense trajectory-level verification; a failed solve is not taken as proof of infeasibility.</p>
+<div class="v7-reading-control"><button type="button" id="v7-reading-toggle" aria-pressed="false" hidden="hidden" class="v7-reading-button">Show full technical view</button><span class="small mute">Use the tabs or open the detailed results below.</span></div>
+<div data-v7-tabs="planning" class="v7-tabs"><div role="tablist" aria-label="Planning results" hidden="hidden" class="v7-tabbar"><button type="button" role="tab" id="planning-tab-motions" aria-controls="planning-panel-motions" aria-selected="false" tabindex="-1" class="v7-tab">Nominal tasks</button><button type="button" role="tab" id="planning-tab-benchmark" aria-controls="planning-panel-benchmark" aria-selected="false" tabindex="-1" class="v7-tab">Benchmark results</button><button type="button" role="tab" id="planning-tab-failures" aria-controls="planning-panel-failures" aria-selected="false" tabindex="-1" class="v7-tab">Failure analysis</button></div><div id="planning-panel-motions" role="tabpanel" aria-labelledby="planning-tab-motions" tabindex="0" class="v7-panel"><div class="video-study" id="nominal-videos">
+  <div class="study-heading"><div><div class="eyebrow">Nominal benchmark tasks</div><h3>Four cooperative motions</h3></div><span class="study-count" id="planning-count">4 recordings</span></div>
+  <p class="small mute">The four nominal object-level requests underlying the planning benchmark (0.35 m grasp width). The unloaded arms trace the planned end-effector paths for T1–T4 in looping, real-time previews (left arm: black; right arm: red). Use “Pause loops” in the section bar to pause them. These recordings illustrate the task geometry, not object grasping or additional benchmark trials.</p>
+  <div id="planning-clips" class="record-grid planning-record-grid"></div>
+  <noscript><p>Enable JavaScript to display the four recordings.</p></noscript>
+ </div>
+<details class="v7-more "><summary>Task geometry and endpoint poses</summary><div class="v7-detail-body"><div class="scroll tbl"><table>
+  <thead><tr><th>Task</th><th>Description</th><th>Start [m]</th><th>Goal [m]</th><th>Orientation change</th></tr></thead>
+  <tbody>
+   <tr><td class="lv">T1</td><td>Long horizontal transport</td><td class="n">(0.55, 0, 0.175)</td><td class="n">(−0.55, 0, 0.175)</td><td>none</td></tr>
+   <tr><td class="lv">T2</td><td>Reorientation with lift</td><td class="n">(0.55, 0, 0.50)</td><td class="n">(−0.20, 0, 0.525)</td><td>about +90° about world x</td></tr>
+   <tr><td class="lv">T3</td><td>High vertical transport</td><td class="n">(0.55, 0, 0.175)</td><td class="n">(0, 0, 1.10)</td><td>none</td></tr>
+   <tr><td class="lv">T4</td><td>Reverse transport from the opposite workspace region</td><td class="n">(−0.50, 0, 0.40)</td><td class="n">(0.50, 0, 0.60)</td><td>none</td></tr>
+  </tbody></table></div>
+</div></details>
+</div><div id="planning-panel-benchmark" role="tabpanel" aria-labelledby="planning-tab-benchmark" tabindex="0" class="v7-panel"><div class="two">
+  <div>
+   <h3 style="margin-top:6px">Verified success by task and perturbation class</h3>
+   <div class="scroll"><table class="hm" id="hmPlan"></table></div>
+   <div class="key"><span>≤50%</span><i></i><span>100%</span><span>· select a cell for counts</span></div>
+   <p class="small">Success falls as more variables change at once, most steeply for the high-lift task T3, whose positive vertical perturbations approach the upper workspace boundary.</p>
+  </div>
+  <div>
+   <h3 style="margin-top:6px">Which level the planner settled on</h3>
+   <div class="stk" id="stkPlan"></div>
+   <div class="lg" id="lgPlan"></div>
+   <p class="small">Away from the nominal region the hierarchy does more of the work: Level 1 falls from 63–68% of cases with two changed variables to 37–55% with four.</p>
+  </div>
+ </div>
+<details class="v7-more "><summary>Benchmark setup and perturbation ranges</summary><div class="v7-detail-body"><p class="small mute">Grasp width 0.35 m. Mixed benchmark: Δx, Δy ∈ {0, ±0.10, ±0.20} m, Δz ∈ {0, ±0.10} m, Δψ ∈ {0, ±15°}, with two to four variables changed at once, for the whole task or the goal only (1696 requests). One-axis benchmark: 164 requests.</p>
+</div></details>
+</div><div id="planning-panel-failures" role="tabpanel" aria-labelledby="planning-tab-failures" tabindex="0" class="v7-panel"><h3>What the failures are</h3>
+<div class="split">
+  <div>
+   <p class="v7-brief">The expanded search recovered 63 of 151 missed requests. T1 and T4 are solved completely; remaining cases cluster around the high-lift and coupled-reorientation tasks.</p>
+<details class="v7-more "><summary>Recovery procedure and failure diagnostics</summary><div class="v7-detail-body"><p>All 151 requests the main search missed were re-run with a reach screen, an expanded search over every pose ring and level, four KTO starts, and 20 control points. The expanded search recovers 63 (41.7%): two at the nominal pose, 56 with a small yaw change and 5 with a small translation, at Levels 3, 4 and 5 in 19, 13 and 31 cases. More starts and more control points recover nothing further.</p>
+<p>After recovery 1772 of 1860 requests are verified. T1 and T4 are solved completely. The 86 unresolved cases form two clusters: 60 T3 cases whose best candidate keeps its farthest contact only 6–17 mm inside the reach bound (suggesting a near-reach-limit configuration), and 26 T2 cases with 0.27–0.42 m of reach margin, where the coupled reorientation is the likely obstruction. Two more T3 requests are outside the reach bound for every enumerated candidate.</p>
+</div></details>
+</div>
+  <div class="scroll"><table>
+   <thead><tr><th>Task</th><th class="n">Main search</th><th class="n">Recovered</th><th class="n">Remaining</th><th class="n">Final</th></tr></thead>
+   <tbody id="diagT"></tbody></table>
+   <p class="small mute">Main search counts combine the one-axis and mixed benchmarks.</p>
+  </div>
+ </div>
+</div></div>
+</div></section>
+
+
+
+<section class="band alt" id="regularization"><div class="wrap">
+ <h2>Manipulability raises dexterity; the joint-limit reserve buys room to correct</h2>
+<p class="lead">For the joint-limit-dominated T2 task, the reserve term increases the worst-direction correction radius from 1.13 to 8.96 cm for about 3% more path.</p>
+<div>
+  <div class="scroll tbl"><table>
+   <thead><tr><th>Task</th><th class="n">Δσ̄<sub>geo</sub> (manip.)</th><th class="n">p10 margin [rad] (reserve)</th><th class="n">r<sub>min</sub> [cm] (reserve)</th><th class="n">r<sub>min</sub> [cm] (both)</th></tr></thead>
+   <tbody>
+    <tr><td class="lv">T1</td><td class="n">+2.05%</td><td class="n">0.361 → 0.412</td><td class="n">19.43 → 19.27</td><td class="n">19.43 → 18.55</td></tr>
+    <tr><td class="lv">T2</td><td class="n">+1.68%</td><td class="n">≈0 → 0.094</td><td class="n">1.13 → 8.96</td><td class="n">1.13 → 7.79</td></tr>
+    <tr><td class="lv">T3</td><td class="n">+3.82%</td><td class="n">0.302 → 0.370</td><td class="n">18.95 → 19.04</td><td class="n">18.95 → 16.72</td></tr>
+    <tr><td class="lv">T4</td><td class="n">+3.84%</td><td class="n">0.349 → 0.355</td><td class="n">16.46 → 16.97</td><td class="n">16.46 → 21.87</td></tr>
+   </tbody></table>
+   <p class="small mute">p10: tenth-percentile joint margin; r<sub>min</sub>: worst-direction finite correction radius over corrections commanded in ±x, ±y, ±z. 0.90 m arm spacing for T1, T4 and 0.75 m for T2, T3, so compare within a task.</p>
+  </div>
+<details class="v7-more "><summary>Manipulability and joint-reserve costs: methodology and interpretation</summary><div class="v7-detail-body"><div class="abs" style="margin-top:20px">
+   <p>Two soft terms shape the trajectory for later correction. A regularized log-determinant of the absolute-linear bimanual Jacobian favours well-conditioned postures, and a one-sided squared hinge on the joint margins, active only inside a band \(\delta_B=0.25\) rad, keeps joints away from their limits.</p>
+   <p>In a controlled ablation (same pinned endpoints and warm start, duration free) the manipulability term raises the mean dexterity on every task, but the finite correction radius does not improve everywhere: it also depends on the joint margin. The reserve term barely changes trajectories that already sit outside its band, and transforms the joint-limit-dominated T2 trajectory: the worst-direction correction radius rises from 1.13 to 8.96 cm for about 3% more path.</p>
+  </div>
+</div></details>
+</div>
+<details class="v7-more "><summary>Analytical bounds and logged-probe validation</summary><div class="v7-detail-body"><p><b>Checking the bounds on logged probes.</b> No analytical bound is violated. As ratios of achieved to certified values (worst / median), the joint-margin certificate gives 1.00 / 1.45 over 396 configurations, so it is tight; the smallest-singular-value bound gives 1.14 / 1.76; and the correction radius gives 3.69 / 6.05 over 396 probes that end at a joint limit, a median certified 3.4 cm against 20.3 cm actually travelled. The grasp-width drift peaks at 0.0067 of the commanded speed, 23.6 times below its cap. <a href="#theory">See the analysis.</a></p>
+</div></details>
+</div></section>
+
+
+
+<section class="band" id="cohn"><div class="wrap">
+ <h2>Against an analytic-IK constrained planner: wider coverage, finite rather than exact grasp fidelity</h2>
+<p class="lead">In the 100-problem benchmark, OpAC+ verifies 90 cases and analytic IK verifies 28 under the common validity check. The methods solve related but nonidentical problems; the analytic-IK formulation preserves exact rigid grasp geometry.</p>
+<div data-v7-tabs="ik" class="v7-tabs"><div role="tablist" aria-label="Analytic-IK comparison" hidden="hidden" class="v7-tabbar"><button type="button" role="tab" id="ik-tab-coverage" aria-controls="ik-panel-coverage" aria-selected="false" tabindex="-1" class="v7-tab">Verified cases</button><button type="button" role="tab" id="ik-tab-quality" aria-controls="ik-panel-quality" aria-selected="false" tabindex="-1" class="v7-tab">Trajectory quality</button></div><div id="ik-panel-coverage" role="tabpanel" aria-labelledby="ik-tab-coverage" tabindex="0" class="v7-panel"><div class="scroll"><table>
+    <thead><tr><th>Verified</th><th class="n">L1</th><th class="n">L2</th><th class="n">L3</th><th class="n">L4</th><th class="n">L5</th><th class="n">Unsolved</th><th class="n">Total</th></tr></thead>
+    <tbody>
+     <tr><td>Cohort</td><td class="n">50</td><td class="n">10</td><td class="n">10</td><td class="n">10</td><td class="n">10</td><td class="n">10</td><td class="n">100</td></tr>
+     <tr><td><b>OpAC+</b></td><td class="n">50</td><td class="n">10</td><td class="n">10</td><td class="n">10</td><td class="n">10</td><td class="n">0</td><td class="n"><b>90</b></td></tr>
+     <tr><td>OpAC+ +reg.</td><td class="n">50</td><td class="n">10</td><td class="n">10</td><td class="n">10</td><td class="n">7</td><td class="n">0</td><td class="n">87</td></tr>
+     <tr><td>Analytic IK</td><td class="n">28 (31)</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">28 (31)</td></tr>
+     <tr><td>Analytic IK +reg.</td><td class="n">29</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">29</td></tr>
+    </tbody></table></div>
+<details class="v7-more "><summary>Benchmark protocol and coverage interpretation</summary><div class="v7-detail-body"><p>The constrained bimanual planner of Cohn et al. (ICRA 2024) parameterizes the follower arm by analytic inverse kinematics and keeps the relative end-effector transform exact. We implemented it for the same iiwa14 pair (BiRRT initial route, reduced-space trajectory optimization, dense 14-joint validity check) and ran both planners on a 100-problem benchmark stratified by the level OpAC+ reached, with 600 s per case.</p>
+<p>Without extra costs OpAC+ verifies all 90 cases outside the unsolved cohort; the analytic-IK planner verifies 28 of the 50 Level-1 cases and none at relaxed levels. On the 28 cases both solve, OpAC+ gives shorter paths in 75%, lower duration-normalized peak joint speeds in 82% and larger minimum joint margins in 93%, and spends a median 12% of samples near a joint limit against 97%.</p>
+</div></details>
+</div><div id="ik-panel-quality" role="tabpanel" aria-labelledby="ik-tab-quality" tabindex="0" class="v7-panel"><div class="scroll" style="margin-top:18px"><table>
+    <thead><tr><th>Paired medians</th><th class="n">OpAC+</th><th class="n">Analytic IK</th><th class="n">OpAC+ better</th></tr></thead>
+    <tbody>
+     <tr><td>Near-limit fraction</td><td class="n">0.12</td><td class="n">0.97</td><td class="n">75%</td></tr>
+     <tr><td>Min. joint margin [rad]</td><td class="n">≈0</td><td class="n">≈0</td><td class="n">93%</td></tr>
+     <tr><td>Joint path length [rad]</td><td class="n">5.41</td><td class="n">7.79</td><td class="n">75%</td></tr>
+     <tr><td>T · max |q̇ᵢ| [rad]</td><td class="n">7.45</td><td class="n">12.50</td><td class="n">82%</td></tr>
+     <tr><td>Min. manipulability</td><td class="n">0.038</td><td class="n">0.044</td><td class="n">32%</td></tr>
+     <tr><td>Max. rel. position drift [mm]</td><td class="n">5.85</td><td class="n">&lt; 0.01</td><td class="n">0%</td></tr>
+     <tr><td>Max. rel. rotation drift [°]</td><td class="n">7.32</td><td class="n">&lt; 10⁻³</td><td class="n">0%</td></tr>
+    </tbody></table></div>
+<details class="v7-more "><summary>Grasp fidelity and manipulability trade-offs</summary><div class="v7-detail-body"><p>The analytic-IK planner preserves the rigid relative geometry to numerical precision and sometimes has better minimum manipulability. OpAC+ instead permits finite geometric deviations, with median per-trajectory maximum relative-position and relative-orientation errors of 5.3 mm and 7.3°. The two methods solve related but nonidentical problems.</p>
+</div></details>
+</div></div>
+<p class="small mute">Parentheses: solver-reported successes before the common validity check (2001 samples, 10⁻³ rad joint-limit and 0.1 rad inter-sample jump thresholds). Paired medians over the 28 cases both planners solve without extra costs.</p>
+</div></section>
+
+
+
+
+
+<section class="band alt" id="adaptation"><div class="wrap">
+ <h2>Adapting a stored motion beats planning from scratch</h2>
+<p class="lead">Three studies assume a feasible trajectory exists when the task changes, and test whether that validated motion is a useful prior. Direct reuse, cold KTO and trajectory-informed KTO are compared under the same dense verification.</p>
+<div data-v7-tabs="adaptation-study" class="v7-tabs"><div role="tablist" aria-label="Adaptation studies" hidden="hidden" class="v7-tabbar"><button type="button" role="tab" id="adaptation-study-tab-stitch" aria-controls="adaptation-study-panel-stitch" aria-selected="false" tabindex="-1" class="v7-tab">Stitching</button><button type="button" role="tab" id="adaptation-study-tab-goal" aria-controls="adaptation-study-panel-goal" aria-selected="false" tabindex="-1" class="v7-tab">Goal replanning</button><button type="button" role="tab" id="adaptation-study-tab-width" aria-controls="adaptation-study-panel-width" aria-selected="false" tabindex="-1" class="v7-tab">Width replanning</button><button type="button" role="tab" id="adaptation-study-tab-reactive" aria-controls="adaptation-study-panel-reactive" aria-selected="false" tabindex="-1" class="v7-tab">Reactive correction</button></div><div id="adaptation-study-panel-stitch" role="tabpanel" aria-labelledby="adaptation-study-tab-stitch" tabindex="0" class="v7-panel"><div class="adapt">
+  <h3 id="stitching">Trajectory stitching: use the stored route as a warm start, not as a path to follow</h3>
+<div class="split">
+   <div>
+    <p class="v7-brief">Warm-starting KTO with the stored route verifies 96/96 cases, compared with 82/96 for cold KTO. Median solve time: 166–184 ms versus 520 ms.</p>
+<details class="v7-more "><summary>Study setup and detailed interpretation</summary><div class="v7-detail-body"><p>Each test switches from one nominal trajectory to another (12 ordered pairs) at progress 0, 0.25, 0.50 or 0.75, with two rules for choosing the entry point: 96 tests per method. Appending stored segments through a direct joint-space bridge verifies only 14 of 96, and an optimized local bridge 31. Using the stored route only to warm-start KTO verifies all 96, with medians of 166 ms (linear bridge) and 184 ms (cubic-Hermite bridge), against 82 of 96 and 520 ms for cold KTO.</p>
+<p>Partial methods are pair-specific rather than uniformly unreliable: a hard terminal pin solves six pairs completely and the other six not at all.</p>
+</div></details>
+</div>
+   <figure><div class="clip"><video data-auto muted loop playsinline preload="none" poster="media/anim_stitching.jpg"><source src="media/anim_stitching.mp4" type="video/mp4"></source></video></div><figcaption class="cap">Goal change mid-motion: the arms bridge onto a stored trajectory that reaches the new goal.</figcaption></figure>
+  </div>
+<details class="v7-more "><summary>Full stitching benchmark: heatmap, timings and methods</summary><div class="v7-detail-body"><h3 style="font-size:17px">Verified success per ordered trajectory pair [%]</h3>
+<div class="scroll"><table class="hm" id="hmStitch"></table></div>
+<div class="key"><span>0%</span><i></i><span>100%</span><span>· 8 tests per cell</span></div>
+<div class="scroll tbl"><table>
+   <thead><tr><th>Method</th><th class="n">Verified / 96</th><th class="n">Median [ms]</th><th class="n">P90 [ms]</th><th class="n">Median max. width error [mm]</th></tr></thead>
+   <tbody id="tStitch"></tbody></table></div>
+<details><summary>Stitching methods</summary><div class="vars" id="vStitch"></div></details>
+</div></details>
+</div>
+</div><div id="adaptation-study-panel-goal" role="tabpanel" aria-labelledby="adaptation-study-tab-goal" tabindex="0" class="v7-panel"><div class="adapt">
+  <h3 id="goal-replan">Goal-change replanning: warm starts recover 99.3–99.5% of solvable cells</h3>
+<div class="split">
+   <div>
+    <p class="v7-brief">Warm KTO and warm KTO with an IK hint recover 99.3–99.5% of the 1,947 solvable cells, versus 65.6% for cold KTO.</p>
+<details class="v7-more "><summary>Study setup and detailed interpretation</summary><div class="v7-detail-body"><p>The object goal changes at 25%, 50% or 75% progress while the realized grasp is kept. Near (±0.10 m, ±15°), moderate (±0.15 m, ±22.5°) and large (±0.20 m, ±30°) grids hold 972 cells each. Of the 1947 cells any method solves, warm KTO recovers 1933 and warm KTO with an IK hint 1937, against 1277 (65.6%) for cold KTO.</p>
+<p>On the largest grid warm KTO needs a median 51.8 ms against 144.7 ms for cold KTO. Larger perturbations mainly cost reachability, not optimization time, and the comprehensive warm variants settle on Level 1 in 96–97% of their solutions.</p>
+</div></details>
+</div>
+   <figure><div class="clip"><video data-auto muted loop playsinline preload="none" poster="media/anim_goal_replan.jpg"><source src="media/anim_goal_replan.mp4" type="video/mp4"></source></video></div><figcaption class="cap">The goal moves during transport; the rest of the active trajectory warm-starts a new KTO solve.</figcaption></figure>
+  </div>
+<details class="v7-more "><summary>Full goal-change benchmark: heatmap, timing and methods</summary><div class="v7-detail-body"><div class="two">
+   <div>
+    <h3 style="font-size:17px;margin-top:0">Verified success by perturbation scale [% of 972]</h3><p class="small mute" style="margin-top:0">Near ±0.10 m, ±15°; moderate ±0.15 m, ±22.5°; large ±0.20 m, ±30°.</p>
+    <div class="scroll"><table class="hm" id="hmGoal"></table></div>
+    <div class="key"><span>0%</span><i></i><span>100%</span></div>
+   </div>
+   <div>
+    <h3 style="font-size:17px;margin-top:0">Large grid (459 solvable cells)</h3>
+    <div class="scroll"><table>
+     <thead><tr><th>Method</th><th class="n">Verified</th><th class="n">Median [ms]</th><th class="n">P90 [ms]</th><th class="n">Width err. [mm]</th></tr></thead>
+     <tbody id="tGoal"></tbody></table></div>
+   </div>
+  </div>
+<figure style="margin-top:22px"><div class="figimg"><img src="img/goalchange_E3_changed_dimensions.jpg" alt="Line chart: warm replanning success versus the number of simultaneously changed goal coordinates, zero to four, for the near, medium and large perturbation scales; success falls as more coordinates change" loading="lazy" style="max-width:760px;margin:auto"></div><figcaption class="cap">Warm replanning with an IK hint: verified success against the number of goal coordinates changed at once.</figcaption></figure>
+<details><summary>Goal-change methods</summary><div class="vars" id="vGoal"></div></details>
+</div></details>
+</div>
+</div><div id="adaptation-study-panel-width" role="tabpanel" aria-labelledby="adaptation-study-tab-width" tabindex="0" class="v7-panel"><div class="adapt">
+  <h3 id="width-replan">Object-width replanning: the old trajectory is still a strong prior</h3>
+<div class="split">
+   <div>
+    <p class="v7-brief">The stored trajectory warm start verifies 78/80 width cells, compared with 53/80 for cold KTO and just 1/80 for IK alone.</p>
+<details class="v7-more "><summary>Study setup and detailed interpretation</summary><div class="v7-detail-body"><p>A width change alters the cooperative geometry along the whole path. Library trajectories planned for 0.35 m are re-solved for 20 widths from 0.05 to 0.65 m (80 cells). Although inconsistent with the new width, the nominal trajectory used as a warm start verifies 78 of 80 cells with a 323 ms median, against 53 and 668 ms cold. Correcting the path by IK alone, without optimization, verifies a single cell.</p>
+<p>Cold KTO misses at least one trajectory at 18 of the 20 widths; warm KTO misses one at 0.39 m and one at 0.65 m. Both comprehensive searches solve all 80, the warm one in about half the median time.</p>
+</div></details>
+</div>
+   <figure><div class="clip"><video data-auto muted loop playsinline preload="none" poster="media/anim_width_replan.jpg"><source src="media/anim_width_replan.mp4" type="video/mp4"></source></video></div><figcaption class="cap">A wider object: the grasp geometry is rescaled about its midpoint and imposed along the whole replanned path.</figcaption></figure>
+  </div>
+<details class="v7-more "><summary>Full width benchmark: heatmap, timing and methods</summary><div class="v7-detail-body"><h3 style="font-size:17px">Verified success per actual object width [% of 4 trajectories]</h3>
+<div class="scroll"><table class="hm" id="hmWidth"></table></div>
+<div class="key"><span>0%</span><i></i><span>100%</span><span>· library width 0.35 m</span></div>
+<div class="scroll tbl"><table>
+   <thead><tr><th>Method</th><th class="n">Verified / 80</th><th class="n">Median [ms]</th><th class="n">P90 [ms]</th><th class="n">Max. separation err. [mm]</th></tr></thead>
+   <tbody id="tWidth"></tbody></table></div>
+<details><summary>Width-replanning methods</summary><div class="vars" id="vWidth"></div></details>
+</div></details>
+</div>
+</div><div id="adaptation-study-panel-reactive" role="tabpanel" aria-labelledby="adaptation-study-tab-reactive" tabindex="0" class="v7-panel"><div class="adapt">
+  <h3 id="reactive">Reactive correction</h3>
+<div class="split">
+   <div>
+    <p class="v7-brief">Short or urgent corrections use bimanual differential IK while force regulation remains active. A 0.30 m descent and return was inserted in all 16 hardware runs.</p>
+<details class="v7-more "><summary>Reactive correction method and grasp-width bound</summary><div class="v7-detail-body"><p>For short or urgent corrections the manager leaves the reference and moves the object with bimanual damped-least-squares differential IK on the absolute/relative Jacobians, penalizing relative motion so the grasp geometry holds. With \(w_{\text{rel}}=10\) a 10 cm correction changes the grasp width by at most 16 mm. The arms then rejoin the interrupted reference. On hardware, a 0.30 m reactive descent and return were inserted into Trajectory 3 in all 16 runs.</p>
+</div></details>
+</div>
+   <figure><div class="clip"><video data-auto muted loop playsinline preload="none" poster="media/anim_reactive.jpg"><source src="media/anim_reactive.mp4" type="video/mp4"></source></video></div><figcaption class="cap">A reactive nudge toward a moved goal, with force regulation still active.</figcaption></figure>
+  </div>
+</div>
+</div></div>
+</div></section>
+
+
+
+
+
+<section class="band" id="threebox"><div class="wrap">
+ <h2>All mechanisms in one run: the three-box simulation</h2>
+<div data-v7-tabs="three-box" class="v7-tabs"><div role="tablist" aria-label="Three-box simulation" hidden="hidden" class="v7-tabbar"><button type="button" role="tab" id="three-box-tab-demo" aria-controls="three-box-panel-demo" aria-selected="false" tabindex="-1" class="v7-tab">Demonstration</button><button type="button" role="tab" id="three-box-tab-metrics" aria-controls="three-box-panel-metrics" aria-selected="false" tabindex="-1" class="v7-tab">Tracking results</button><button type="button" role="tab" id="three-box-tab-stored" aria-controls="three-box-panel-stored" aria-selected="false" tabindex="-1" class="v7-tab">Stored trajectories</button></div><div id="three-box-panel-demo" role="tabpanel" aria-labelledby="three-box-tab-demo" tabindex="0" class="v7-panel"><div class="split">
+  <div>
+   <p class="v7-brief">Three boxes in one run demonstrate nominal tracking, reactive pickup and placement, a changed destination, and width and goal replanning.</p>
+<details class="v7-more "><summary>Complete simulation setup, sequence and force metrics</summary><div class="v7-detail-body"><p>Two KUKA iiwa arms in Drake move three stacked boxes: two 0.20 m cubes (Box 1 on top, then Box 2) on a 0.27 m Box 3. Two stored trajectories, Π<sub>1</sub> and Π<sub>2</sub>, carry a 0.20 m box to the blue 0.40 m and the orange 0.60 m platform.</p>
+<p><span class="chip c-track">TRACK</span> Box 1 follows Π<sub>1</sub>. <span class="chip c-react">REACTIVE</span> lifts Boxes 2 and 3 to the common start of Π<sub>1</sub> and Π<sub>2</sub> and lowers every box at placement. <span class="chip c-stitch">STITCH</span> Halfway along Π<sub>1</sub>, Box 2's goal changes to the orange platform and the motion switches to Π<sub>2</sub>. <span class="chip c-replan">REPLAN</span> Box 3 is replanned for its 0.27 m width; at 75% of the motion its goal moves onto Box 1 and it is replanned again.</p>
+<p>With platform collisions enabled, the force RMSE over both arms is 1.48 N during transport and 3.05 N over transport, hold and placement together. A diagnostic rerun without platform collisions gives nearly the same transport error (1.45 N) and lowers the hold-and-placement error from 4.17 to 0.50 N, so the larger placement errors come from platform contact.</p>
+</div></details>
+</div>
+  <figure><div class="clip"><video id="threebox-video" controls muted playsinline preload="none" poster="media/sim_three_box_x4.jpg"><source src="media/sim_three_box_x4.mp4" type="video/mp4"></source></video></div><figcaption class="cap">The complete three-box sequence, 4× speed.</figcaption><div class="chapters" aria-label="Three-box video chapters"><b>Jump to a demonstration</b><div class="chapter-grid"><button type="button" data-seek="0"><span>Box 1 · 0:00</span><strong>Pickup</strong></button><button type="button" data-seek="5"><span>Box 1 · 0:05</span><strong>Nominal transport</strong></button><button type="button" data-seek="12"><span>Box 2 · 0:12</span><strong>Reactive pickup</strong></button><button type="button" data-seek="16"><span>Box 2 · 0:16</span><strong>Changed destination</strong></button><button type="button" data-seek="23"><span>Box 3 · 0:23</span><strong>Wider-box pickup</strong></button><button type="button" data-seek="28"><span>Box 3 · 0:28</span><strong>Updated destination</strong></button></div><p class="small mute" id="chapter-status" aria-live="polite">Approximate visual chapter points in the 4× video; not logged controller-switch times.</p></div></figure>
+ </div>
+<details class="v7-more "><summary>Sequence keyframes</summary><div class="v7-detail-body"><div class="kf">
+  <figure><img src="img/opacplus_1.jpg" alt="Simulation: arms pick up the top box from the stack" loading="lazy"><figcaption>First-box pickup</figcaption></figure>
+  <figure><img src="img/opacplus_3.jpg" alt="Simulation: nominal transfer of the first box" loading="lazy"><figcaption>Nominal transfer</figcaption></figure>
+  <figure><img src="img/opacplus_5.jpg" alt="Simulation: second box lifted reactively" loading="lazy"><figcaption>Second-box pickup</figcaption></figure>
+  <figure><img src="img/opacplus_7.jpg" alt="Simulation: second box switched to the other trajectory by stitching" loading="lazy"><figcaption>Trajectory stitching</figcaption></figure>
+  <figure><img src="img/opacplus_10.jpg" alt="Simulation: wider bottom box carried after width and goal replanning" loading="lazy"><figcaption>Width and goal adaptation</figcaption></figure>
+  <figure><img src="img/opacplus_12.jpg" alt="Simulation: all three boxes placed" loading="lazy"><figcaption>Sequence completed</figcaption></figure>
+ </div>
+</div></details>
+</div><div id="three-box-panel-metrics" role="tabpanel" aria-labelledby="three-box-tab-metrics" tabindex="0" class="v7-panel"><p class="v7-brief">With platform collisions enabled, transport force RMSE is 1.48 N over both arms; the figure and table show the full force-active phases.</p>
+<div class="two">
+  <figure><div class="figimg"><img src="img/three_box_R3_phase_tracking_v39.jpg" alt="Three stacked time series for the three boxes: two-arm force error, end-effector position error and orientation error, with transport phases shaded" loading="lazy"></div><figcaption class="cap">Force, position and orientation error over the force-active phases (smoothed; the table uses unfiltered samples).</figcaption></figure>
+  <div class="scroll"><table>
+   <thead><tr><th>Box</th><th>Phase</th><th class="n">Force [N]</th><th class="n">Pos. [mm]</th><th class="n">Ori. [°]</th></tr></thead>
+   <tbody id="tBox"></tbody></table>
+   <p class="small mute">T: transport; H+P: hold and placement; All: force-active phases. RMSE over both arms.</p></div>
+ </div>
+</div><div id="three-box-panel-stored" role="tabpanel" aria-labelledby="three-box-tab-stored" tabindex="0" class="v7-panel"><h3>The two stored trajectories</h3>
+<div class="two" style="margin-top:12px">
+  <figure><div class="clip"><video data-auto muted loop playsinline preload="none" poster="media/sim_traj1_x6.jpg"><source src="media/sim_traj1_x6.mp4" type="video/mp4"></source></video></div><figcaption class="cap">Π<sub>1</sub> to the blue 0.40 m platform, 6× speed.</figcaption></figure>
+  <figure><div class="clip"><video data-auto muted loop playsinline preload="none" poster="media/sim_traj2_x6.jpg"><source src="media/sim_traj2_x6.mp4" type="video/mp4"></source></video></div><figcaption class="cap">Π<sub>2</sub> to the orange 0.60 m platform, 6× speed.</figcaption></figure>
+ </div>
+</div></div>
+</div></section>
+
+
+
+
+
+<section class="band alt" id="ablations"><div class="wrap">
+ <h2>Which execution term does what: first-box ablations</h2>
+<p class="lead">The 20 cm reference is executed unchanged on cubes of 10 to 30 cm: a ±50% width mismatch, about 50 mm per hand at the extremes, without width replanning. Variants remove one term at a time, execute the analytic-IK trajectory instead, or drop the planned trajectory altogether.</p>
+<div data-v7-tabs="sim-ablation" class="v7-tabs"><div role="tablist" aria-label="Simulation controller comparisons" hidden="hidden" class="v7-tabbar"><button type="button" role="tab" id="sim-ablation-tab-videos" aria-controls="sim-ablation-panel-videos" aria-selected="false" tabindex="-1" class="v7-tab">Video comparisons</button><button type="button" role="tab" id="sim-ablation-tab-matrix" aria-controls="sim-ablation-panel-matrix" aria-selected="false" tabindex="-1" class="v7-tab">Outcome matrix</button><button type="button" role="tab" id="sim-ablation-tab-metrics" aria-controls="sim-ablation-panel-metrics" aria-selected="false" tabindex="-1" class="v7-tab">Tracking metrics</button></div><div id="sim-ablation-panel-videos" role="tabpanel" aria-labelledby="sim-ablation-tab-videos" tabindex="0" class="v7-panel"><div class="video-study" id="ablation-videos">
+  <div class="study-heading"><div><div class="eyebrow">Qualitative demonstrations</div><h3>Explore the controller recordings</h3></div><span class="study-count" id="ablation-count">24 recordings</span></div>
+  <p>Choose a comparison category, then select the left and right recordings. Watch them separately or start both together. All 11 principal variants are represented at 20 cm; the remaining clips illustrate width mismatch and distinct failure mechanisms.</p>
+  <p class="v7-context">Transport outcomes use the original benchmark criteria and are scored before placement. The recordings show the subsequent release for context.</p><details class="v7-more "><summary>Recording protocol and benchmark conditions</summary><div class="v7-detail-body"><div class="record-protocol"><b>Recording protocol versus quantitative benchmark</b><p class="small">Task geometry is defined for a nominal 20 cm box. For these qualitative demonstrations, target-platform collisions are enabled; the platform top is 0.40 m for 10–20 cm boxes and 0.30 m for 25–30 cm boxes. All 24 demonstrations use a common reactive placement strategy without controller-specific retuning of placement. Transport success is assessed at the end of transport and hold, before placement; the later release is shown for context and is not scored. A box settling on the platform does not convert a failed transport into a pass. The original quantitative benchmark disables target-platform collisions. The card metrics and outcome labels reproduce that benchmark, not measurements from these illustrative reruns.</p></div>
+</div></details><div class="comparison-workspace">
+  <div class="comparison-category-head"><h4>Comparison category</h4><span class="small mute" id="view-summary" aria-live="polite"></span></div>
+  <div id="clip-view" class="comparison-categories" role="group" aria-label="Comparison category"></div>
+  <p class="small mute" id="view-description"></p>
+  <div id="pair-controls">
+   <div class="pair-actions comparison-actions">
+    <button type="button" id="pair-play" class="comparison-primary">▶ Play both from start</button>
+    <button type="button" id="pair-pause">Pause both</button>
+    <button type="button" id="pair-swap">⇄ Swap sides</button>
+   </div>
+   <p class="small mute comparison-status" id="pair-status" aria-live="polite">Start both together for a qualitative comparison; the original captures are not phase-synchronized.</p>
+   <div id="ablation-clips" class="comparison-screens">
+    <div class="comparison-column">
+     <label for="pair-left">Left recording</label><select id="pair-left"></select>
+     <div id="comparison-left-slot" class="comparison-slot"></div>
+    </div>
+    <div class="comparison-column">
+     <label for="pair-right">Right recording</label><select id="pair-right"></select>
+     <div id="comparison-right-slot" class="comparison-slot"></div>
+    </div>
+   </div>
+  </div>
+ </div>
+  <noscript><p>Enable JavaScript to use the recording explorer.</p></noscript>
+ </div>
+</div><div id="sim-ablation-panel-matrix" role="tabpanel" aria-labelledby="sim-ablation-tab-matrix" tabindex="0" class="v7-panel"><div class="ablation-intro"><div><b>Force feedback</b><p>V4 uses constant force; V5 removes the force term.</p></div><div><b>Posture and pose</b><p>V2 removes orientation feedback, V3 removes Cartesian feedback, V6 removes joint tracking.</p></div><div><b>Reference choice</b><p>V7m/V8m use analytic-IK motion; N1–N3 use goal-point or straight-line impedance, with an optional posture objective.</p></div></div>
+<div class="scroll tbl"><table class="oc">
+  <thead><tr><th>Variant</th><th>Reference · joint · Cartesian · force</th><th class="n">10 cm</th><th class="n">15 cm</th><th class="n">20 cm (planned)</th><th class="n">25 cm</th><th class="n">30 cm</th></tr></thead>
+  <tbody id="tAbl"></tbody></table></div>
+<p class="small mute">Each cell: outcome / transport force RMSE [N], target 100 N per arm. P pass (held, within 0.10 m of the goal, residual tilt ≤ 10°); T excess tilt; M goal miss; D contact lost; NL not lifted; † drops the box later, during reactive placement. NR: not reported in this outcome grid. N3 at 20 cm follows the nominal metrics in Table X (19.84° residual tilt).</p>
+<details class="v7-more "><summary>Execution law and controller gains</summary><div class="v7-detail-body"><p class="small">Execution law: \(\tau=s_q\,\tau_{\text{joint PD}}+\tau_{\text{Cart}}+J_v^\top n\big(F^\star+k_{p,F}e_F+k_{i,F}\!\int e_F\,dt\big)+\tau_{\text{comp}}\), with \(s_q=0.3\), \(F^\star=100\) N, \(k_{p,F}=0.6\), \(k_{i,F}=3.0\), and the Cartesian position stiffness relaxed along the force axis.</p>
+</div></details>
+</div><div id="sim-ablation-panel-metrics" role="tabpanel" aria-labelledby="sim-ablation-tab-metrics" tabindex="0" class="v7-panel"><div class="two">
+  <div>
+   <p class="v7-brief">Contact-force regulation, Cartesian stabilization and nominal joint tracking serve different purposes. The plots compare how the execution terms affect error, tilt and joint reserve.</p>
+<details class="v7-more "><summary>Detailed interpretation of the controller variants</summary><div class="v7-detail-body"><p><b>Force feedback.</b> With a constant 100 N command the median measured contact force follows the width, about 49 N at 10 cm to 137 N at 30 cm; PI regulation holds 100–105 N at every width. Without commanded contact force the 10–20 cm boxes are not lifted.</p>
+<p><b>Cartesian and joint terms.</b> Removing Cartesian feedback degrades force regulation at the extremes. Cartesian impedance alone along the plan (V6) gives lower force error than the full controller, but a 6-DOF hand pose leaves each 7-DOF iiwa a free elbow motion: without joint tracking the posture drifts, and at 30 cm the joint-limit margin falls to 0.010 rad against 0.142 rad.</p>
+<p><b>Trajectory source.</b> The analytic-IK reference passes at most widths but runs near joint limits and tilts the box more. Without a planned trajectory, goal-point impedance never reaches the goal region, and straight-line impedance leaves the box tilted by about 10–19° and drops the 10 cm box.</p>
+</div></details>
+</div>
+  <figure><div class="figimg"><img src="img/sim_abl_width_v38.jpg" alt="Three panels against box width: force RMSE on a log scale, joint RMSE, and antiparallel alignment RMSE for the full controller, no Cartesian feedback, constant force, and no joint tracking" loading="lazy"></div><figcaption class="cap">Transport across cube widths: force RMSE (log scale), joint RMSE over both arms, antiparallel-axis RMSE.</figcaption></figure>
+ </div>
+<div class="two">
+  <figure><div class="figimg"><img src="img/sim_abl_cohn_v38.jpg" alt="Two time series over transport for the 20 cm box: minimum joint reserve and box tilt, for OpAC+, the analytic-IK reference, and straight-line impedance" loading="lazy"></div><figcaption class="cap">Nominal 20 cm transport: minimum joint reserve and box tilt for OpAC+ (V1), the analytic-IK reference (V7m) and straight-line impedance (N2).</figcaption></figure>
+  <div class="scroll"><table>
+   <thead><tr><th>20 cm run</th><th class="n">Force [N]</th><th class="n">Own pos. [mm]</th><th class="n">Goal [mm]</th><th class="n">Tilt [°]</th></tr></thead>
+   <tbody id="tNom"></tbody></table>
+   <p class="small mute">Position error relative to each method's own reference; goal error and tilt at the end of the transport hold.</p></div>
+ </div>
+</div></div>
+</div></section>
+
+
+
+<section class="band" id="hardware"><div class="wrap">
+ <h2>On hardware: force-regulated tracking on one arm, cooperative transport on two</h2>
+<div data-v7-tabs="hardware-study" class="v7-tabs"><div role="tablist" aria-label="Hardware studies" hidden="hidden" class="v7-tabbar"><button type="button" role="tab" id="hardware-study-tab-single" aria-controls="hardware-study-panel-single" aria-selected="false" tabindex="-1" class="v7-tab">Single arm</button><button type="button" role="tab" id="hardware-study-tab-dual" aria-controls="hardware-study-panel-dual" aria-selected="false" tabindex="-1" class="v7-tab">Bimanual experiment</button><button type="button" role="tab" id="hardware-study-tab-ablation" aria-controls="hardware-study-panel-ablation" aria-selected="false" tabindex="-1" class="v7-tab">Controller ablations</button></div><div id="hardware-study-panel-single" role="tabpanel" aria-labelledby="hardware-study-tab-single" tabindex="0" class="v7-panel"><h3 id="single-arm">Single arm: Franka Research 3</h3>
+<p>A precomputed joint trajectory supplies the motion while PI feedback regulates the force along the end-effector normal.</p>
+<div class="two">
+  <div>
+   <figure><div class="clip"><video controls muted playsinline preload="none" poster="media/hw_box_rotation_x2.jpg"><source src="media/hw_box_rotation_x2.mp4" type="video/mp4"></source></video></div><figcaption class="cap">Box rotation, 2× speed.</figcaption></figure>
+   <p>A 0.29 × 0.32 m box is rotated by about 90° along a pseudo-arc reference while the end effector pushes near the center of one face. Force RMSE 0.87 N; joint-position RMSE over all seven joints 8.47 × 10⁻³ rad (0.485°).</p>
+  </div>
+  <div>
+   <figure><div class="clip"><video controls muted playsinline preload="none" poster="media/hw_cylinder_rolling_x2.jpg"><source src="media/hw_cylinder_rolling_x2.mp4" type="video/mp4"></source></video></div><figcaption class="cap">Cylinder rolling, 2× speed.</figcaption></figure>
+   <p>A 0.21 m cylinder is rolled from about 30° to 150°, held for 0.5 s and rolled back without releasing the contact. Force RMSE 0.782 N; joint-position RMSE 9.85 × 10⁻³ rad (0.565°).</p>
+  </div>
+ </div>
+<details class="v7-more "><summary>Experiment keyframes</summary><div class="v7-detail-body"><div class="kf kf4">
+  <figure><img src="img/rotate_1.jpg" alt="Franka arm in initial contact with the box" loading="lazy"><figcaption>Initial contact</figcaption></figure>
+  <figure><img src="img/rotate_2.jpg" alt="Box starting to tilt" loading="lazy"><figcaption>Tilting</figcaption></figure>
+  <figure><img src="img/rotate_4.jpg" alt="Box mid-rotation" loading="lazy"><figcaption>Mid-rotation</figcaption></figure>
+  <figure><img src="img/rotate_6.jpg" alt="Box in its final rotated pose" loading="lazy"><figcaption>Final pose</figcaption></figure>
+  <figure><img src="img/roll_1.jpg" alt="Cylinder in its initial pose" loading="lazy"><figcaption>Initial pose</figcaption></figure>
+  <figure><img src="img/roll_3.jpg" alt="End effector on top of the cylinder" loading="lazy"><figcaption>Top contact</figcaption></figure>
+  <figure><img src="img/roll_4.jpg" alt="Cylinder at the end of the forward roll" loading="lazy"><figcaption>Forward end</figcaption></figure>
+  <figure><img src="img/roll_6.jpg" alt="Cylinder rolled back" loading="lazy"><figcaption>Reverse return</figcaption></figure>
+ </div>
+</div></details>
+<details class="v7-more "><summary>Contact-force and end-effector angle plots</summary><div class="v7-detail-body"><figure style="margin-top:20px"><div class="figimg"><img src="img/single_arm_v41.jpg" alt="Four plots: box-rotation contact force and end-effector angle, cylinder-rolling contact force and angle across forward, mid-hold and backward phases" loading="lazy"></div><figcaption class="cap">Box rotation (top) and cylinder rolling (bottom): contact force against its target, and end-effector angle.</figcaption></figure>
+<details><summary>Complete runs, all controller phases</summary>
+  <div class="two">
+   <figure><div class="figimg"><img src="img/contact_traj_force_log_24_force_all_phases_colored.jpg" alt="Box rotation full run: force and target over approach, settling, trajectory, hold, relaxation and retraction" loading="lazy"></div><figcaption class="cap">Box rotation: force over the complete run.</figcaption></figure>
+   <figure><div class="figimg"><img src="img/contact_traj_force_log_24_yz_all_phases_colored.jpg" alt="Box rotation full run: end-effector YZ angle by phase" loading="lazy"></div><figcaption class="cap">Box rotation: end-effector angle over the complete run.</figcaption></figure>
+   <figure><div class="figimg"><img src="img/roll_trial19_force_all_phases_colored.jpg" alt="Cylinder rolling full run: force by phase" loading="lazy"></div><figcaption class="cap">Cylinder rolling: force over the complete run.</figcaption></figure>
+   <figure><div class="figimg"><img src="img/roll_trial19_yz_all_phases_colored.jpg" alt="Cylinder rolling full run: end-effector angle by phase" loading="lazy"></div><figcaption class="cap">Cylinder rolling: end-effector angle over the complete run.</figcaption></figure>
+  </div>
+ </details>
+</div></details>
+</div><div id="hardware-study-panel-dual" role="tabpanel" aria-labelledby="hardware-study-tab-dual" tabindex="0" class="v7-panel"><h3 id="dual-arm" style="margin-top:44px">Two heterogeneous arms: UR3e and UR5e</h3>
+<div class="split">
+  <div>
+   <p class="v7-brief">Three boundary-matched motions under one sustained grasp, including a 0.30 m reactive descent and return. Each arm regulates a 12 N contact-force target.</p>
+<details class="v7-more "><summary>Robot geometry, controller and trajectory sequence</summary><div class="v7-detail-body"><p>The pair is planned jointly in its 12-dimensional configuration space (bases about 1.02 m apart, TCP-to-TCP grasp distance 0.295 m). A 500 Hz controller combines joint tracking, Cartesian pose stabilization and a PI Jacobian-transpose force term with a 12 N compression target per arm.</p>
+<p>Three boundary-matched trajectories run under one sustained grasp: Trajectory 1 transports the object about 0.80 m, Trajectory 2 rotates it by about 90° into a vertically opposed grasp, and Trajectory 3 starts the return. At progress 0.519 of Trajectory 3 tracking is suspended for a reactive 0.30 m descent and return, after which the arms rejoin the interrupted reference.</p>
+</div></details>
+</div>
+  <figure><div class="clip"><video controls muted playsinline preload="none" poster="media/hw_bimanual.jpg"><source src="media/hw_bimanual.mp4" type="video/mp4"></source></video></div><figcaption class="cap">The full sequence at 3× speed, with the reactive descent and return at 1×.</figcaption></figure>
+ </div>
+<div class="split rev">
+  <figure><div class="clip"><video controls playsinline preload="none" poster="media/hw_bimanual_realtime.jpg"><source src="media/hw_bimanual_realtime.mp4" type="video/mp4"></source></video></div><figcaption class="cap">The reactive descent and return in real time.</figcaption></figure>
+  <div>
+   <h3 style="margin-top:0">16 of 16 runs completed</h3>
+   <p>The sequence was repeated 16 times in four timing groups. Force RMSE in transport rises modestly from the slowest to the fastest group, together with the position and orientation errors; the commanded 30 cm descent is reached to within 29.36–29.56 cm in every run. Segment duration and reactive speed both change between groups, so these results describe the tested timing protocols rather than one speed variable.</p>
+  </div>
+ </div>
+<details class="v7-more "><summary>Bimanual experiment keyframes</summary><div class="v7-detail-body"><div class="kf">
+  <figure><img src="img/ur_1_c0.jpg" alt="UR3e and UR5e grasping the object at the start" loading="lazy"><figcaption>Start</figcaption></figure>
+  <figure><img src="img/ur_4_c0.jpg" alt="End of Trajectory 1" loading="lazy"><figcaption>End of Trajectory 1</figcaption></figure>
+  <figure><img src="img/ur_6_c0.jpg" alt="Vertically opposed grasp after the rotation" loading="lazy"><figcaption>Vertically opposed grasp</figcaption></figure>
+  <figure><img src="img/ur_8_c0.jpg" alt="Start of the reactive descent" loading="lazy"><figcaption>Reactive descent start</figcaption></figure>
+  <figure><img src="img/ur_9_c0.jpg" alt="End of the 0.30 m descent" loading="lazy"><figcaption>Descent end (−0.30 m)</figcaption></figure>
+  <figure><img src="img/ur_12_c0.jpg" alt="Sequence completed" loading="lazy"><figcaption>Completion</figcaption></figure>
+ </div>
+</div></details>
+<details class="v7-more "><summary>Repeatability results: timing groups and phase-aligned plots</summary><div class="v7-detail-body"><div class="scroll tbl"><table>
+  <thead><tr><th>Group (T<sub>s</sub> / T<sub>r</sub> [s])</th><th class="n">n</th><th class="n">Force [N]</th><th class="n">Tip [mm]</th><th class="n">Ori. [°]</th><th class="n">Joints [°]</th><th class="n">e<sub>anti</sub> [°]</th><th class="n">e<sub>d</sub> [cm]</th><th class="n">Descent [cm]</th></tr></thead>
+  <tbody id="tHw"></tbody></table></div>
+<p class="small mute">Transport-phase RMSE over both arms; mean ± sample SD per group (group C is a single run). T<sub>s</sub>: nominal segment duration; T<sub>r</sub>: reactive-leg duration.</p>
+<figure style="margin-top:18px"><div class="figimg"><img src="img/hw16_band_v38.jpg" alt="Phase-aligned mean and standard deviation over 16 runs of bilateral force, antiparallel-axis error and TCP separation across hold, three trajectories and the reactive down and up legs" loading="lazy"></div><figcaption class="cap">All 16 runs, phase-aligned mean ± SD: bilateral force (12 N target), antiparallel-axis error (5° KTO reference) and TCP separation (29.5 cm nominal).</figcaption></figure>
+</div></details>
+</div><div id="hardware-study-panel-ablation" role="tabpanel" aria-labelledby="hardware-study-tab-ablation" tabindex="0" class="v7-panel"><h3>Hardware ablations</h3>
+<div class="video-study hardware-study" id="hardware-ablations">
+<div class="study-heading"><div><div class="eyebrow">Physical controller comparison · UR3e–UR5e</div><h3>What changes when an execution term is removed?</h3></div><span class="study-count">6 experiments · 10 video files</span></div>
+<p class="lead">These complementary demonstrations show successful execution, loss of the grasp, and the tracking limitations of Cartesian impedance without joint-space tracking.</p>
+<p class="v7-context">Edited and real-time footage are available. These qualitative recordings do not isolate execution speed as a single experimental factor.</p>
+<details class="v7-more "><summary>Playback and comparison protocol</summary><div class="v7-detail-body"><div class="record-protocol"><b>Playback and comparison protocol</b><p class="small">Speed changes are already encoded in the supplied videos and indicated on screen. All players run at their normal media playback rate; 3× segments are accelerated footage, not faster commanded robot motion. Choose edited highlights or full real-time footage below. The short failures use the same 1× files in both modes. The longer impedance trials slow to 1× for approximately the final ten seconds. The selected trials are qualitative demonstrations; timing and deviation-guard settings vary, so they do not isolate execution speed as a single experimental factor.</p></div>
+</div></details>
+<div class="hw-mode-bar"><span><b>Hardware playback</b><br><span class="small mute">Applies to the six featured recordings and custom comparison.</span></span><div aria-label="Hardware footage version" class="seg" role="group"><button aria-pressed="true" id="hw-edited" type="button">Edited highlights</button><button aria-pressed="false" id="hw-real" type="button">Real time (1×)</button></div></div>
+<div data-v7-tabs="hw-comparison" class="v7-tabs"><div role="tablist" aria-label="Hardware ablation experiments" hidden="hidden" class="v7-tabbar"><button type="button" role="tab" id="hw-comparison-tab-force" aria-controls="hw-comparison-panel-force" aria-selected="false" tabindex="-1" class="v7-tab">Force feedback</button><button type="button" role="tab" id="hw-comparison-tab-grasp" aria-controls="hw-comparison-panel-grasp" aria-selected="false" tabindex="-1" class="v7-tab">Grasp and contact loss</button><button type="button" role="tab" id="hw-comparison-tab-tracking" aria-controls="hw-comparison-panel-tracking" aria-selected="false" tabindex="-1" class="v7-tab">Tracking deviation</button></div><div id="hw-comparison-panel-force" role="tabpanel" aria-labelledby="hw-comparison-tab-force" tabindex="0" class="v7-panel"><div class="hardware-subheading"><h4>01 · PI feedback versus a constant force command</h4><p>Both controllers complete the task; force feedback improves force regulation.</p></div>
+<div class="hardware-clip-grid"><article class="hardware-clip" id="hardware-hw1">
+<div class="hardware-clip-media"><video aria-label="Full OpAC+ hardware experiment" controls="" data-hw-id="1" id="video-hw1" muted="" playsinline="" poster="media/hardware_ablations/hw_opacplus.jpg" preload="none"><source src="media/hardware_ablations/hw_opacplus.mp4" type="video/mp4"></source><a href="media/hardware_ablations/hw_opacplus.mp4">Open video</a></video></div>
+<div class="hardware-clip-body"><div class="hardware-meta"><span class="hardware-outcome good">Sequence completed</span><span data-hw-duration="1">44.5 s edited</span></div><h4>Full OpAC+</h4><p class="hardware-config">PI feedback</p><p>Joint tracking, Cartesian stabilization and PI contact-force feedback. Completes all three trajectories, including the reactive descent and return.</p><div class="hardware-speed" data-hw-speed="1"><span aria-hidden="true">▶</span> 3× nominal · 1× reactive</div></div>
+</article><article class="hardware-clip" id="hardware-hw2">
+<div class="hardware-clip-media"><video aria-label="Constant contact force hardware experiment" controls="" data-hw-id="2" id="video-hw2" muted="" playsinline="" poster="media/hardware_ablations/hw_constantForce.jpg" preload="none"><source src="media/hardware_ablations/hw_constantForce.mp4" type="video/mp4"></source><a href="media/hardware_ablations/hw_constantForce.mp4">Open video</a></video></div>
+<div class="hardware-clip-body"><div class="hardware-meta"><span class="hardware-outcome good">Sequence completed</span><span data-hw-duration="2">43.7 s edited</span></div><h4>Constant contact force</h4><p class="hardware-config">Constant 12 N command</p><p>The 12 N constant-force command completes the sequence. The benefit of PI feedback is primarily visible in the measured force errors, rather than in task completion.</p><div class="hardware-speed" data-hw-speed="2"><span aria-hidden="true">▶</span> 3× nominal · 1× reactive</div></div>
+</article></div>
+<div class="pair-actions hardware-pair"><button id="hw-pair-play" type="button">Play both from start</button><button id="hw-pair-pause" type="button">Pause both</button><span class="small mute" id="hw-pair-status" role="status">Starts together; edited clips are not phase-synchronized.</span></div>
+<div class="hardware-metrics"><div><span>Full OpAC+ · PI feedback</span><strong>1.73 N</strong><small>Force RMSE</small></div><div><span>Constant force</span><strong>3.51 N</strong><small>Force RMSE</small></div><div><span>Reduction with PI feedback</span><strong>50.6%</strong><small>Time-matched benchmark</small></div></div>
+<p class="small mute">The values above are from the time-matched quantitative comparison in the manuscript, not measurements extracted from these edited videos.</p>
+</div><div id="hw-comparison-panel-grasp" role="tabpanel" aria-labelledby="hw-comparison-tab-grasp" tabindex="0" class="v7-panel"><div class="hardware-subheading"><h4>02 · Grasp formation and contact retention</h4><p>Removing the force term prevents lifting in the recorded run; removing joint tracking can also lead to contact loss despite force feedback. Compare with <a href="#hardware-hw1">full OpAC+</a>.</p></div>
+<div class="hardware-clip-grid"><article class="hardware-clip" id="hardware-hw3">
+<div class="hardware-clip-media"><video aria-label="No force component hardware experiment" controls="" data-hw-id="3" id="video-hw3" muted="" playsinline="" poster="media/hardware_ablations/hw_noForce.jpg" preload="none"><source src="media/hardware_ablations/hw_noForce.mp4" type="video/mp4"></source><a href="media/hardware_ablations/hw_noForce.mp4">Open video</a></video></div>
+<div class="hardware-clip-body"><div class="hardware-meta"><span class="hardware-outcome bad">No lift</span><span data-hw-duration="3">16.0 s edited</span></div><h4>No force component</h4><p class="hardware-config">No explicit force term</p><p>The arms slide along the box and move away without lifting it. Joint tracking and Cartesian stabilization remain active, but the explicit force term is removed.</p><div class="hardware-speed" data-hw-speed="3"><span aria-hidden="true">▶</span> 1× throughout</div></div>
+</article><article class="hardware-clip" id="hardware-hw4">
+<div class="hardware-clip-media"><video aria-label="Cartesian impedance · faster trial hardware experiment" controls="" data-hw-id="4" id="video-hw4" muted="" playsinline="" poster="media/hardware_ablations/hw_impedance_1.jpg" preload="none"><source src="media/hardware_ablations/hw_impedance_1.mp4" type="video/mp4"></source><a href="media/hardware_ablations/hw_impedance_1.mp4">Open video</a></video></div>
+<div class="hardware-clip-body"><div class="hardware-meta"><span class="hardware-outcome bad">Contact loss in Trajectory 1</span><span data-hw-duration="4">18.9 s edited</span></div><h4>Cartesian impedance · faster trial</h4><p class="hardware-config">Cartesian + PI; no joint tracking</p><p>A recurrent failure mode observed in faster Cartesian-only trials: the box is initially lifted, then slips out of the grasp during the first transport. This is an additional qualitative trial; its frequency was not quantified.</p><div class="hardware-speed" data-hw-speed="4"><span aria-hidden="true">▶</span> 1× throughout</div></div>
+</article></div>
+</div><div id="hw-comparison-panel-tracking" role="tabpanel" aria-labelledby="hw-comparison-tab-tracking" tabindex="0" class="v7-panel"><div class="hardware-subheading"><h4>03 · Cartesian impedance: progressive tracking deviation</h4><p>Two longer qualitative trials show the effects of accumulated deviation without joint-space tracking, even at reduced commanded speeds.</p></div>
+<div class="hardware-clip-grid"><article class="hardware-clip" id="hardware-hw5">
+<div class="hardware-clip-media"><video aria-label="Cartesian impedance · intermediate trial hardware experiment" controls="" data-hw-id="5" id="video-hw5" muted="" playsinline="" poster="media/hardware_ablations/hw_impedance_2.jpg" preload="none"><source src="media/hardware_ablations/hw_impedance_2.mp4" type="video/mp4"></source><a href="media/hardware_ablations/hw_impedance_2.mp4">Open video</a></video></div>
+<div class="hardware-clip-body"><div class="hardware-meta"><span class="hardware-outcome bad">Slippage; deviation stop</span><span data-hw-duration="5">32.8 s edited</span></div><h4>Cartesian impedance · intermediate trial</h4><p class="hardware-config">Cartesian + PI; no joint tracking</p><p>The grasp slips near the end of Trajectory 1, leaving the box held near its upper edge. The arms continue into Trajectory 3, where the deviation guard terminates motion.</p><div class="hardware-speed" data-hw-speed="5"><span aria-hidden="true">▶</span> 3× nominal · final ~10 s at 1×</div></div>
+</article><article class="hardware-clip" id="hardware-hw6">
+<div class="hardware-clip-media"><video aria-label="Cartesian impedance · slower trial hardware experiment" controls="" data-hw-id="6" id="video-hw6" muted="" playsinline="" poster="media/hardware_ablations/hw_impedance_3.jpg" preload="none"><source src="media/hardware_ablations/hw_impedance_3.mp4" type="video/mp4"></source><a href="media/hardware_ablations/hw_impedance_3.mp4">Open video</a></video></div>
+<div class="hardware-clip-body"><div class="hardware-meta"><span class="hardware-outcome bad">Deviation stop</span><span data-hw-duration="6">45.1 s edited</span></div><h4>Cartesian impedance · slower trial</h4><p class="hardware-config">Cartesian + PI; no joint tracking</p><p>With a slower commanded motion, the arms complete the first two trajectories but still stop early in Trajectory 3 when the deviation guard is exceeded.</p><div class="hardware-speed" data-hw-speed="6"><span aria-hidden="true">▶</span> 3× nominal · final ~10 s at 1×</div></div>
+</article></div>
+<p class="small mute">The precise stopping fractions and deviation thresholds of these individual videos have not been matched to the logs. The manuscript's four quantified Cartesian-only trials completed Trajectories 1 and 2 and stopped at 20.7–23.9% of Trajectory 3; the faster contact-loss demonstration above is additional qualitative evidence.</p>
+</div></div>
+<details class="hw-explorer" id="hardware-explorer"><summary>Custom side-by-side hardware comparison</summary><p class="small mute">Select any two experiments, or use a preset. Both players start at the beginning; their physical phases are not synchronized.</p>
+<div class="hw-presets" aria-label="Comparison presets"><button type="button" data-hw-preset="1,2">Force feedback</button><button type="button" data-hw-preset="1,3">No force</button><button type="button" data-hw-preset="1,4">Early grasp loss</button><button type="button" data-hw-preset="1,5">No joint tracking</button><button type="button" data-hw-preset="5,6">Timing / guard variants</button></div>
+<div class="pair-selects"><label>Left experiment<select id="hw-left"></select></label><label>Right experiment<select id="hw-right"></select></label></div>
+<div class="hardware-clip-grid" id="hw-custom-grid"></div>
+<div class="pair-actions"><button type="button" id="hw-custom-play">Play both from start</button><button type="button" id="hw-custom-pause">Pause both</button><span class="small mute" role="status" id="hw-custom-status"></span></div></details>
+</div>
+<details class="v7-more "><summary>Controller configuration, quantitative comparison and plots</summary><div class="v7-detail-body"><div class="two">
+  <div class="scroll"><table>
+   <thead><tr><th>Controller</th><th>Joint</th><th>Cart.</th><th>Force</th><th>Outcome</th></tr></thead>
+   <tbody>
+    <tr><td>No force term</td><td>yes</td><td>yes</td><td>none</td><td>Not lifted: insufficient bilateral force</td></tr>
+    <tr><td>Constant force</td><td>yes</td><td>yes</td><td>12 N</td><td>Completes; force RMSE ≈ 3.51 N</td></tr>
+    <tr><td>Cartesian + PI</td><td>no</td><td>yes</td><td>PI</td><td>Stops at 20.7–23.9% of Trajectory 3</td></tr>
+    <tr><td><b>Full OpAC+</b></td><td>yes</td><td>yes</td><td>PI</td><td>Completes; force RMSE ≈ 1.73 N</td></tr>
+   </tbody></table></div>
+  <div>
+   <p>Feedback halves the force error of a constant 12 N command (3.51 to 1.73 N in the time-matched run, a 50.6% reduction) with equally well-behaved geometry. Without joint-space tracking, four trials with progressively looser deviation thresholds and up to 40 s per trajectory all complete Trajectories 1 and 2 but stop early in Trajectory 3: on the 6-DOF UR arms a departure from the planned configuration shows up directly as pose error.</p>
+  </div>
+ </div>
+<figure style="margin-top:18px"><div class="figimg"><img src="img/hw_ablation_v40.jpg" alt="Two representative hardware runs: force of each arm and antiparallel-axis error for the constant-force run and for the Cartesian-impedance run without joint tracking, which stops in Trajectory 3" loading="lazy"></div><figcaption class="cap">Constant 12 N force without feedback (left) and Cartesian impedance with PI force but no joint tracking (right, stopped by the drift limit in Trajectory 3).</figcaption></figure>
+<details><summary>Single-run plots: slow run, fast run, constant force, Cartesian-only</summary>
+  <div id="runPlots"></div>
+ </details>
+</div></details>
+</div></div>
+</div></section>
+
+
+
+
+
+<section class="band alt" id="theory"><div class="wrap">
+ <h2>Analysis: what the planning costs guarantee</h2>
+ <p class="lead">The quality terms are soft costs, but their achieved values can be turned into explicit guarantees. These results are conditional and concern the idealized kinematics, not closed-loop stability of the switched contact system.</p>
+ <div class="two">
+  <div>
+   <div class="thm"><details class="v7-more v7-theorem"><summary><h3>Absolute and relative Jacobians are proportional</h3>
+    </summary><div class="v7-detail-body"><p>With \(J_{\text{abs}}=[\tfrac12J_L\;\tfrac12J_R]\) and \(J_{\text{rel}}=[-J_L\;J_R]\) built from matched rows,</p>
+<div class="eq">\[J_{\text{rel}}J_{\text{rel}}^\top=4\,J_{\text{abs}}J_{\text{abs}}^\top,\qquad \sigma_i(J_{\text{rel}})=2\,\sigma_i(J_{\text{abs}})\ \ \forall i,\]</div>
+<p class="small">so a relative manipulability channel adds no information beyond a constant offset; the planner weights the absolute channels.</p>
+</div></details>
+</div>
+   <div class="thm"><details class="v7-more v7-theorem"><summary><h3>Reserve cost implies a joint margin</h3>
+    </summary><div class="v7-detail-body"><div class="eq">\[b(q)=\sum_i\Big[\big(1-\tfrac{d_i^-}{\delta_B}\big)_+^2+\big(1-\tfrac{d_i^+}{\delta_B}\big)_+^2\Big],\qquad m(q)\ \ge\ \delta_B\big[1-\sqrt{b(q)}\big]_+ .\]</div>
+<p class="small">\(d_i^\mp\) are the distances to the lower and upper limits and \(m(q)\) the smallest of them. Because the cost is evaluated at the B-spline control points and a B-spline is a convex combination of them, \(b(c_j)\le\bar b&lt;1\) for all control points certifies \(m(q(s))\ge\delta_B[1-\sqrt{\bar b}]_+\) along the whole continuous path.</p>
+<details><summary>Proof</summary><p class="small">For a joint whose nearest limit is at distance \(m_i&lt;\delta_B\), its active hinge contributes \((1-m_i/\delta_B)^2\le b(q)\), hence \(m_i\ge\delta_B(1-\sqrt{b(q)})\); for \(m_i\ge\delta_B\) the bound is immediate. For the path: every control point lies in the shrunken box \(\{q^{\min}+\bar m\mathbf 1\le q\le q^{\max}-\bar m\mathbf 1\}\), which is convex, and \(B_j(s)\ge0,\ \sum_jB_j(s)=1\).</p></details>
+</div></details>
+</div>
+   <div class="thm"><details class="v7-more v7-theorem"><summary><h3>Log-determinant implies a weakest-direction bound</h3>
+    </summary><div class="v7-detail-body"><div class="eq">\[\sigma_{\min}(J)^2\ \ge\ \Big[\frac{e^{\mu_\epsilon(J)}}{(S^2+\epsilon)^{d-1}}-\epsilon\Big]_+,\qquad \mu_\epsilon=\log\det(JJ^\top+\epsilon I),\ \ \sigma_{\max}\le S .\]</div>
+<p class="small">The bound on \(\sigma_{\max}\) is essential: the ellipsoid volume can grow while its weakest axis shrinks, which is why the manipulability score improves almost everywhere while the correction distance improves only on some tasks.</p>
+</div></details>
+</div>
+  </div>
+  <div>
+   <div class="thm"><details class="v7-more v7-theorem"><summary><h3>The damped least-squares correction is bounded</h3>
+    </summary><div class="v7-detail-body"><p>For a translational correction at speed \(s\) along unit direction \(u\), the reactive command satisfies</p>
+<div class="eq">\[\lVert J_{\text{abs}}\dot q\rVert^2+w_{\text{rel}}\lVert J_{\text{rel}}\dot q\rVert^2+\lambda^2\lVert\dot q\rVert^2=s^2\eta(q,u),\]</div>
+<p class="small">so \(0\le\eta\le1\), \(\lVert\dot q\rVert\le s/(2\lambda)\) and \(\lVert J_{\text{rel}}\dot q\rVert\le s/(2\sqrt{w_{\text{rel}}})\). Over a correction of commanded length \(\ell_{\text{cmd}}\) the grasp width changes by at most \(\ell_{\text{cmd}}/(2\sqrt{w_{\text{rel}}})\); \(w_{\text{rel}}\ge(\ell_{\max}/2\epsilon_W)^2\) keeps it within \(\epsilon_W\).</p>
+</div></details>
+</div>
+   <div class="thm"><details class="v7-more v7-theorem"><summary><h3>Joint-limit-safe correction radius</h3>
+    </summary><div class="v7-detail-body"><div class="eq">\[r(u)\ \ge\ 2\lambda\,m_0\,\underline\eta\]</div>
+<p class="small">if the correction starts with joint margin \(m_0\) and the directed gain stays above \(\underline\eta\) until a joint limit, and nothing else stops the motion. The bound separates the two resources the planning costs act on: the margin (reserve term) and the gain (manipulability term).</p>
+<details><summary>Proof</summary><p class="small">The speed cap means no joint can reach a limit before \(t=2\lambda m_0/s\). During that time the midpoint speed along \(u\) is \(s\eta\ge s\underline\eta\); integrate.</p></details>
+</div></details>
+</div>
+   <div class="thm"><details class="v7-more v7-theorem"><summary><h3>Short bridges stay within tolerance</h3>
+    </summary><div class="v7-detail-body"><p>For a joint-space chord \(\gamma(\tau)=q_A+\tau\Delta q\) between two configurations whose cooperative residuals are at most \(e_0\), with curvature bound \(H_h\),</p>
+<div class="eq">\[\max_\tau\lVert h(\gamma(\tau))\rVert\ \le\ e_0+\tfrac{H_h}{8}\lVert\Delta q\rVert^2 ,\]</div>
+<p class="small">so the excess error of a short stitching bridge is second order in the joint-space gap. Dense verification remains the acceptance test.</p>
+</div></details>
+</div>
+  </div>
+ </div>
+</div></section>
+
+
+
+
+
+<section class="band alt" id="data"><div class="wrap"><div class="eyebrow">Reproducible presentation</div><h2>Data behind the figures</h2><p class="lead">Processed benchmark tables from the companion website, not raw experiment logs. Contextual heatmap exports remain available in the results sections. Missing or unreported entries are not inferred.</p><div class="download-grid"><a class="data-link" href="downloads/planning_success_by_class.csv" download><b>Planning success by task and perturbation class</b><span class="small mute">CSV · 0.5 KB</span></a><a class="data-link" href="downloads/planning_levels_by_class.csv" download><b>Planning constraint levels by class</b><span class="small mute">CSV · 0.2 KB</span></a><a class="data-link" href="downloads/stitching_per_pair.csv" download><b>Stitching per method and trajectory pair</b><span class="small mute">CSV · 4.5 KB</span></a><a class="data-link" href="downloads/goal_change_success_by_scale.csv" download><b>Goal-change success by perturbation scale</b><span class="small mute">CSV · 0.4 KB</span></a><a class="data-link" href="downloads/width_per_width.csv" download><b>Width replanning per method and width</b><span class="small mute">CSV · 4.8 KB</span></a><a class="data-link" href="downloads/simulation_ablation_outcomes.csv" download><b>Simulation ablation outcomes</b><span class="small mute">CSV · 1.7 KB</span></a><a class="data-link" href="downloads/hardware_repeatability.csv" download><b>Hardware repeatability by timing group</b><span class="small mute">CSV · 0.5 KB</span></a></div></div></section>
+<footer class="band"><div class="wrap">
+ <div><b>Citation</b><p class="small mute">Available after the review process.</p></div>
+ <div class="small mute" style="max-width:60ch">Anonymous manuscript companion. Author details, publication links and resource availability will be updated after review.</div>
+</div></footer>
+
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/katex/auto-render.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/v2.js"></script>
+<script src="js/video-catalog.js"></script>
+<script src="js/v3.js"></script>
+<script src="js/v5.js"></script>
+<script src="js/v7.js"></script>
+<script src="js/v11.js"></script>
+</body>
+</html>

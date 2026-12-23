@@ -1,0 +1,24 @@
+/* Physical hardware recordings, using the existing v3 palette. */
+.hardware-study {margin-top:28px;scroll-margin-top:70px}
+.hardware-study .lead {margin-top:8px}
+.hardware-subheading {margin:24px 0 12px}
+.hardware-subheading h4 {font:600 19px/1.3 Archivo,Inter,system-ui,sans-serif;margin:0;color:var(--ink)}
+.hardware-subheading p {font-size:14px;color:var(--mute);margin:4px 0;max-width:none}
+.hardware-clip-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.hardware-clip {background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:80px}
+.hardware-clip-media {aspect-ratio:16/9;background:#121519;overflow:hidden}
+.hardware-clip-media video {width:100%;height:100%;object-fit:contain;display:block}
+.hardware-clip-body {display:flex;flex-direction:column;gap:7px;padding:14px 16px;flex:1}
+.hardware-meta {display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute)}
+.hardware-outcome {font-weight:600;color:var(--green)}
+.hardware-outcome.bad {color:var(--orange)}
+.hardware-clip-body h4 {font:600 19px/1.25 Archivo,Inter,system-ui,sans-serif;margin:0}
+.hardware-clip-body p {font-size:14px;line-height:1.5;margin:0;max-width:none}
+.hardware-clip-body .hardware-config {color:var(--mute);font-size:12px;font-weight:600}
+.hardware-speed {font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding-top:8px;margin-top:auto}
+.hardware-metrics {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.hardware-metrics div {border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+.hardware-metrics span,.hardware-metrics small {color:var(--mute);font-size:12px}
+.hardware-metrics strong {font:700 27px/1.25 Archivo,Inter,system-ui,sans-serif;color:var(--blue)}
+.hardware-pair {margin:12px 0}
+@media(max-width:600px){.hardware-clip-grid,.hardware-metrics{grid-template-columns:1fr}.hardware-clip-body{padding:12px}.hardware-pair span{flex-basis:100%}}
