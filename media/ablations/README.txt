@@ -1,0 +1,26 @@
+The following actual MP4 recordings and corresponding JPEG preview frames are included in v6. Filenames are case-sensitive.
+
+t1_box10cm_v1_opacplus.mp4
+t1_box10cm_v4_constForce.mp4
+t1_box10cm_v11_naiveLine.mp4
+t1_box15cm_v1_opacplus.mp4
+t1_box20cm_v1_opacplus.mp4
+t1_box20cm_v2_opacv9.mp4
+t1_box20cm_v3_opacNoCartesian.mp4
+t1_box20cm_v4_constForce.mp4
+t1_box20cm_v5_noForce.mp4
+t1_box20cm_v6_cartImpedance.mp4
+t1_box20cm_v7_2_opacCohn.mp4
+t1_box20cm_v8_2_opacCohn_cartImpedance.mp4
+t1_box20cm_v10_naivePoint.mp4
+t1_box20cm_v11_naiveLine.mp4
+t1_box20cm_v12_naiveLinePosture.mp4
+t1_box25cm_v1_opacplus.mp4
+t1_box25cm_v5_noForce.mp4
+t1_box30cm_v1_opacplus.mp4
+t1_box30cm_v3_opacNoCartesian.mp4
+t1_box30cm_v4_constForce.mp4
+t1_box30cm_v5_noForce.mp4
+t1_box30cm_v6_cartImpedance.mp4
+t1_box30cm_v7_2_opacCohn.mp4
+t1_box30cm_v8_2_opacCohn_cartImpedance.mp4
