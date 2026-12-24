@@ -22,17 +22,24 @@
   const duration=add('span',ph,'record-duration',d.duration.toFixed(1)+' s · 1× playback');
   const status=add('strong',ph,'record-status','');status.hidden=true;status.setAttribute('aria-live','polite');
   const open=add('button',ph,'record-open','▶  Play recording');open.type='button';open.setAttribute('aria-label','Play recording: '+(d.kind==='planning'?d.id+' '+d.title:d.method+' '+d.width+' cm'));
-  const body=add('div',el,'record-body');const title=add('div',body,'record-title');add('span',title,'record-id',d.kind==='planning'?d.id:`${d.method} · ${d.width} cm`);add('h4',title,'',d.title);add('p',body,'',d.description);
+  const body=add('div',el,'record-body');const title=add('div',body,'record-title');
+  if(d.kind==='planning'){
+   const name=d.id==='T4'?'Reverse transport':d.description;
+   add('h4',title,'',`${d.id} · ${name}`);
+   add('p',body,'',`${d.start} → ${d.goal} m${d.id==='T2'?', about +90° about world x':''}`);
+  }else{
+   add('span',title,'record-id',`${d.method} · ${d.width} cm`);add('h4',title,'',d.title);add('p',body,'',d.description);
+  }
   if(d.kind==='ablation'){
    add('div',body,'record-benchmark','Original quantitative benchmark');
    const facts=add('div',body,'record-facts');
    fact(facts,'Transport / hold',outcomes[d.outcome]);
    fact(facts,'Force RMSE',d.force===null?'Not comparable':d.force+' N');
   }
-  const details=add('details',body,'v7-card-details');add('summary',details,'',d.kind==='planning'?'Task geometry and filename':'Run details and filename');
-  if(d.kind==='planning'){
-   const facts=add('div',details,'record-facts');fact(facts,'Object start [m]',d.start);fact(facts,'Object goal [m]',d.goal);fact(facts,'Orientation change',d.orientation);fact(facts,'Nominal grasp width','0.35 m');
-  }else{
+  // Nominal task geometry is consolidated in the shared disclosure below the four clips.
+  let details=null;
+  if(d.kind==='ablation'){
+   details=add('details',body,'v7-card-details');add('summary',details,'','Run details and filename');
    if(d.goal||d.tilt||(d.width===30&&['V1','V6'].includes(d.method))){
     const facts=add('div',details,'record-facts');
     if(d.goal)fact(facts,'Goal error',d.goal+' mm');
@@ -40,8 +47,8 @@
     if(d.width===30&&['V1','V6'].includes(d.method))fact(facts,'Min. joint margin',d.method==='V1'?'0.142 rad':'0.010 rad');
    }
    add('p',details,'record-note',d.note);add('p',details,'','Demo platform: '+d.platform+' m · collisions enabled');
+   const file=add('div',details,'record-filename');add('span',file,'','Recording filename: ');add('code',file,'',d.path);
   }
-  const file=add('div',details,'record-filename');add('span',file,'','Recording filename: ');add('code',file,'',d.path);
   cards.set(d.id,{el,media,ph,status,open,details});states.set(d.id,{availability:'ready',video:null,checked:false});
   open.addEventListener('click',()=>{pairAllowed.clear();if(d.kind==='planning'){const v=mountLoop(d);v.controls=true;v.play().catch(()=>{});}else start(d).catch(()=>{});});
   ph.addEventListener('click',e=>{if(!open.contains(e.target)&&!open.disabled)open.click();});
