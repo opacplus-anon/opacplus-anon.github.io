@@ -357,7 +357,7 @@
  <div class="timeline-legend" aria-label="Execution mode color legend">
   <span><i data-mode="TRACK"></i>TRACK</span><span><i data-mode="REACTIVE"></i>REACTIVE</span><span><i data-mode="STITCH"></i>STITCH</span><span><i data-mode="REPLAN"></i>REPLAN</span><span class="mute">· video time at 4× speed</span>
  </div>
- <p class="small mute timeline-note">Approximate visual phases from the 4× video, not logged controller-switch times. The width-replanning event at the start of Box 3 is not separately time-resolved.</p>
+ <p class="small mute timeline-note">Approximate visual phases from the 4× video. Replan segments mark the width and goal changes, not measured solver durations.</p>
  <div class="chapters" aria-label="Three-box video chapters">
   <b>Jump to a demonstration</b>
   <div class="chapter-grid" id="timeline-chapters">
@@ -367,8 +367,9 @@
    <button type="button" data-timeline-seek="12.12"><span>Box 2 · 0:12</span><strong>Reactive pickup</strong></button>
    <button type="button" data-timeline-seek="15.1"><span>Box 2 · 0:15</span><strong>Changed destination / stitch</strong></button>
    <button type="button" data-timeline-seek="18"><span>Box 2 · 0:18</span><strong>Reactive placement</strong></button>
-   <button type="button" data-timeline-seek="22"><span>Box 3 · 0:22</span><strong>Wider-box sequence / replan</strong></button>
-   <button type="button" data-timeline-seek="28"><span>Box 3 · 0:28</span><strong>Updated destination / replan</strong></button>
+   <button type="button" data-timeline-seek="22"><span>Box 3 · 0:22</span><strong>Wider-box sequence</strong></button>
+   <button type="button" data-timeline-seek="26"><span>Box 3 · 0:26</span><strong>Width change / replan</strong></button>
+   <button type="button" data-timeline-seek="28"><span>Box 3 · 0:28</span><strong>Goal change / replan</strong></button>
    <button type="button" data-timeline-seek="30"><span>Box 3 · 0:30</span><strong>Reactive placement</strong></button>
   </div>
   <p class="small mute" id="chapter-status" aria-live="polite">Select a colored segment or chapter to seek and play the video.</p>
@@ -665,6 +666,6 @@
 <script src="js/v5.js"></script>
 <script src="js/v7.js"></script>
 <script src="js/v11.js"></script>
-<script src="js/v15.js?v=15"></script>
+<script src="js/v15.js?v=18"></script>
 </body>
 </html>

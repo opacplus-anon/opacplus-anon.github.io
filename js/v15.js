@@ -44,20 +44,21 @@
  const spans=[
   [0,7.1,'TRACK'],[7.1,10,'REACTIVE'],[10,12.12,'TRACK'],
   [12.12,14.2,'REACTIVE'],[14.2,15.1,'TRACK'],[15.1,16,'STITCH'],
-  [16,18,'TRACK'],[18,22,'REACTIVE'],[22,24,'TRACK'],[24,27,'REACTIVE'],
-  [27,28,'TRACK'],[28,29,'REPLAN'],[29,30,'TRACK'],[30,34,'REACTIVE'],[34,35.5,'TRACK']
+  [16,18,'TRACK'],[18,22,'REACTIVE'],[22,24,'TRACK'],[24,26,'REACTIVE'],
+  [26,27,'REPLAN','Width'],[27,28,'TRACK'],[28,29,'REPLAN','Goal'],[29,30,'TRACK'],[30,34,'REACTIVE'],[34,35.5,'TRACK']
  ];
  const format=t=>{
   const rounded=Math.round(t*10)/10,m=Math.floor(rounded/60),s=rounded-m*60;
   const v=Number.isInteger(s)?String(s).padStart(2,'0'):s.toFixed(1).padStart(4,'0');
   return m+':'+v;
  };
- const buttons=spans.map(([a,b,mode])=>{
+ const buttons=spans.map(([a,b,mode,reason])=>{
+  const label=reason?mode+' · '+reason:mode;
   const button=document.createElement('button');
   button.type='button';button.dataset.mode=mode;button.style.setProperty('--seg',String(b-a));
-  button.title=mode+' · approx. '+format(a)+'–'+format(b);
+  button.title=label+' · approx. '+format(a)+'–'+format(b);
   button.setAttribute('aria-label',button.title);
-  button.addEventListener('click',()=>seek(a,mode+' · '+format(a)));
+  button.addEventListener('click',()=>seek(a,label+' · '+format(a)));
   track.append(button);return button;
  });
  const chapters=[...document.querySelectorAll('#timeline-chapters [data-timeline-seek]')];
@@ -78,7 +79,8 @@
   box.textContent=t>=22?'Box 3':t>=10?'Box 2':'Box 1';
   let index=spans.findIndex(([a,b])=>t>=a&&t<b);if(index<0)index=spans.length-1;
   if(lastMode!==index){
-   modeLabel.textContent=spans[index][2];modeLabel.dataset.mode=spans[index][2];
+   const [, , mode, reason]=spans[index];
+   modeLabel.textContent=reason?mode+' · '+reason:mode;modeLabel.dataset.mode=mode;
    buttons.forEach((b,i)=>{if(i===index)b.setAttribute('aria-current','time');else b.removeAttribute('aria-current')});
    lastMode=index;
   }
